@@ -101,17 +101,15 @@
       max-height: 0;
       opacity: .3;
       transform-origin: top center;
-      transition: max-height 2.1s cubic-bezier(.2,.75,.2,1), opacity 1.2s ease;
+      transition: max-height 1.8s cubic-bezier(.2,.75,.2,1), opacity 1.1s ease;
       position: relative;
       z-index: 1;
     }
     .scroll.open .paper-window {
-      max-height: 5000px;
       opacity: 1;
     }
     .paper {
       position: relative;
-      min-height: 520px;
       padding: clamp(28px, 5vw, 48px) clamp(22px, 6vw, 56px);
       color: var(--ink);
       background:
@@ -122,11 +120,11 @@
         repeating-linear-gradient(91deg, rgba(255,239,181,.09) 0 1px, transparent 1px 8px),
         linear-gradient(105deg, #c99c50, #e4c77d 18%, #d9b56b 54%, #c69a4e 100%);
       box-shadow: inset 0 0 34px rgba(83,43,13,.34), inset 0 0 5px rgba(255,239,183,.52);
-      /* Code-generated torn/deckled silhouette: no paper photo needed. */
+      /* Code-generated torn/deckled silhouette that scales cleanly to any number of pages. */
       clip-path: polygon(
-        1.2% 0, 5% .8%, 9% .1%, 13% 1%, 18% .2%, 22% .9%, 27% .1%, 31% .7%, 36% .2%, 41% 1%, 46% .1%, 51% .7%, 56% .1%, 61% .8%, 66% .2%, 71% .9%, 76% .1%, 81% .7%, 86% .1%, 91% .8%, 96% .2%, 99% 1%,
+        1.2% 0px, 5% 5px, 9% 1px, 13% 6px, 18% 1px, 22% 5px, 27% 1px, 31% 4px, 36% 1px, 41% 6px, 46% 1px, 51% 4px, 56% 1px, 61% 5px, 66% 1px, 71% 5px, 76% 1px, 81% 4px, 86% 1px, 91% 5px, 96% 1px, 99% 5px,
         100% 4%, 98.9% 7%, 100% 10%, 99.1% 13%, 100% 16%, 98.8% 19%, 99.7% 22%, 98.9% 26%, 100% 29%, 99% 33%, 100% 37%, 98.8% 41%, 99.8% 45%, 98.9% 49%, 100% 53%, 98.7% 57%, 99.8% 61%, 98.9% 65%, 100% 69%, 98.8% 73%, 99.8% 77%, 98.9% 81%, 100% 85%, 98.8% 89%, 99.8% 93%, 98.7% 97%, 100% 100%,
-        95% 99.1%, 91% 100%, 86% 99.2%, 81% 100%, 76% 99.1%, 71% 100%, 66% 99.2%, 61% 100%, 56% 99.1%, 51% 100%, 46% 99.2%, 41% 100%, 36% 99.1%, 31% 100%, 26% 99.2%, 21% 100%, 16% 99.1%, 11% 100%, 6% 99.2%, 1% 100%,
+        95% calc(100% - 5px), 91% 100%, 86% calc(100% - 4px), 81% 100%, 76% calc(100% - 5px), 71% 100%, 66% calc(100% - 4px), 61% 100%, 56% calc(100% - 5px), 51% 100%, 46% calc(100% - 4px), 41% 100%, 36% calc(100% - 5px), 31% 100%, 26% calc(100% - 4px), 21% 100%, 16% calc(100% - 5px), 11% 100%, 6% calc(100% - 4px), 1% 100%,
         0 96%, 1.1% 92%, 0 88%, 1% 84%, 0 80%, 1.1% 76%, 0 72%, 1% 68%, 0 64%, 1.1% 60%, 0 56%, 1% 52%, 0 48%, 1.1% 44%, 0 40%, 1% 36%, 0 32%, 1.1% 28%, 0 24%, 1% 20%, 0 16%, 1.1% 12%, 0 8%, 1% 4%
       );
     }
@@ -146,24 +144,24 @@
         radial-gradient(ellipse at 100% 100%, rgba(77,45,19,.13), transparent 20%);
       mix-blend-mode: multiply;
     }
-    .letter-inner { position: relative; z-index: 1; }
+    .letter-inner { position: relative; z-index: 2; }
     .letter-date {
       text-align: right;
       font-style: italic;
       color: rgba(57,39,24,.75);
       font-size: 14px;
-      margin-bottom: 38px;
+      margin-bottom: 28px;
     }
     .letter-heading {
       text-align: center;
       font-size: clamp(1.45rem, 4vw, 2rem);
       font-weight: 400;
       font-style: italic;
-      margin: 0 0 28px;
+      margin: 0 0 24px;
     }
     .letter-placeholder {
       max-width: 480px;
-      margin: 0 auto;
+      margin: 40px auto;
       text-align: center;
       font-style: italic;
       line-height: 1.9;
@@ -178,8 +176,13 @@
       margin-top: 20px;
       opacity: .7;
     }
-    #handwriting {
-      display: none;
+    .letter-pages {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .handwriting-page {
+      display: block;
       width: 100%;
       height: auto;
       max-width: 100%;
@@ -198,12 +201,11 @@
       z-index: 3;
       pointer-events: none;
     }
-    .paper-flourish.top { right: 3%; top: 2%; }
-    .paper-flourish.bottom { left: 3%; bottom: 2%; transform: rotate(180deg); }
-    .letter-inner { position: relative; z-index: 2; }
+    .paper-flourish.top { right: 3%; top: 14px; }
+    .paper-flourish.bottom { left: 3%; bottom: 14px; transform: rotate(180deg); }
     .closing {
       text-align: center;
-      margin: 40px auto 0;
+      margin: 32px auto 0;
       font-style: italic;
       font-size: 17px;
       color: rgba(57,39,24,.85);
@@ -260,14 +262,13 @@
     .scroll.open + .controls .open-button { display: none; }
     .close-button { display: none; }
     .scroll.open + .controls .close-button { display: inline-block; }
-    .scroll.open .paper-window { max-height: 5000px; }
     @media (max-width: 560px) {
       .scene { width: min(100% - 20px, 920px); padding-top: 42px; }
       .scroll { padding: 0 7px; }
-      .paper { min-height: 460px; padding: 38px 24px; }
+      .paper { padding: 34px 20px; }
       .intro { font-size: 14px; margin-bottom: 26px; }
       .roller { height: 22px; }
-      .letter-date { margin-bottom: 28px; }
+      .letter-date { margin-bottom: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -301,9 +302,9 @@
 
               <p class="letter-placeholder" id="placeholder">
                 Your handwritten letter will appear here.
-                <small>Add your transparent handwriting scan as handwriting.png.</small>
+                <small>Add your transparent handwriting scan as handwriting.png (and page2.png, page3.png, ...).</small>
               </p>
-              <img id="handwriting" src="Code_Generated_Image%20(2).png" alt="A handwritten letter">
+              <div class="letter-pages" id="letterPages"></div>
 
               <div class="closing" id="closing">
                 With warmth,
@@ -326,42 +327,100 @@
 
   <script>
     const scrollEl = document.getElementById('scroll');
+    const paperWindow = document.getElementById('paperWindow');
     const openButton = document.getElementById('openButton');
     const closeButton = document.getElementById('closeButton');
     const hint = document.getElementById('hint');
-    const handwriting = document.getElementById('handwriting');
+    const letterPages = document.getElementById('letterPages');
     const placeholder = document.getElementById('placeholder');
     const signature = document.getElementById('signature');
 
+    // Page 1 uses your current uploaded letter; any additional pages uploaded as
+    // page2.png, page3.png, page4.png, ... are detected and appended automatically
+    // with zero empty space for missing pages.
+    const PAGE_SOURCES = [
+      'Code_Generated_Image%20(2).png',
+      'page2.png',
+      'page3.png',
+      'page4.png',
+      'page5.png',
+      'page6.png',
+      'page7.png',
+      'page8.png',
+      'page9.png',
+      'page10.png'
+    ];
+
+    function syncOpenHeight() {
+      if (scrollEl.classList.contains('open') && paperWindow.style.maxHeight !== 'none') {
+        paperWindow.style.maxHeight = paperWindow.scrollHeight + 'px';
+      }
+    }
+
+    function loadPagesSequentially(index) {
+      if (index >= PAGE_SOURCES.length) return;
+      const src = PAGE_SOURCES[index];
+      const probe = new Image();
+      probe.onload = () => {
+        if (probe.naturalWidth > 1) {
+          const img = document.createElement('img');
+          img.className = 'handwriting-page';
+          img.src = src;
+          img.alt = `Handwritten letter, page ${letterPages.children.length + 1}`;
+          letterPages.appendChild(img);
+          placeholder.style.display = 'none';
+          syncOpenHeight();
+        }
+        loadPagesSequentially(index + 1);
+      };
+      probe.onerror = () => {
+        if (index === 0 && src !== 'handwriting.png') {
+          PAGE_SOURCES[0] = 'handwriting.png';
+          loadPagesSequentially(0);
+        }
+      };
+      probe.src = src;
+    }
+
+    loadPagesSequentially(0);
+
     openButton.addEventListener('click', () => {
       scrollEl.classList.add('open');
+      paperWindow.style.maxHeight = paperWindow.scrollHeight + 'px';
       hint.textContent = 'A letter, written especially for you.';
       openButton.setAttribute('aria-expanded', 'true');
+      setTimeout(() => {
+        if (scrollEl.classList.contains('open')) {
+          paperWindow.style.maxHeight = 'none';
+        }
+      }, 1900);
+    });
+
+    paperWindow.addEventListener('transitionend', (e) => {
+      if (e.propertyName === 'max-height' && scrollEl.classList.contains('open')) {
+        paperWindow.style.maxHeight = 'none';
+      }
     });
 
     closeButton.addEventListener('click', () => {
+      paperWindow.style.maxHeight = paperWindow.scrollHeight + 'px';
+      void paperWindow.offsetHeight;
       scrollEl.classList.remove('open');
+      paperWindow.style.maxHeight = '0px';
       hint.textContent = 'The letter is gently rolled away.';
       openButton.setAttribute('aria-expanded', 'false');
       document.querySelector('.scroll-stage').scrollIntoView({behavior: 'smooth', block: 'center'});
     });
-    function showHandwritingIfReady() {
-      if (handwriting.complete && handwriting.naturalWidth > 1) {
-        handwriting.style.display = 'block';
-        placeholder.style.display = 'none';
-      }  
+
+    function showSignatureIfReady() {
+      if (signature.complete && signature.naturalWidth > 1) {
+        signature.style.display = 'block';
+        syncOpenHeight();
+      }
     }
-    handwriting.addEventListener('load', showHandwritingIfReady);
-    showHandwritingIfReady();    
-    handwriting.addEventListener('error', () => {
-      handwriting.style.display = 'none';
-    });
-    signature.addEventListener('load', () => {
-      if (signature.naturalWidth > 1) signature.style.display = 'block';
-    });
-    signature.addEventListener('error', () => {
-      signature.style.display = 'none';
-    });
+    signature.addEventListener('load', showSignatureIfReady);
+    signature.addEventListener('error', () => { signature.style.display = 'none'; });
+    showSignatureIfReady();
   </script>
 </body>
 </html>
