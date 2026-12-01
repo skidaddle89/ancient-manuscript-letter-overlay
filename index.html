@@ -345,13 +345,14 @@
       openButton.setAttribute('aria-expanded', 'false');
       document.querySelector('.scroll-stage').scrollIntoView({behavior: 'smooth', block: 'center'});
     });
-
-    handwriting.addEventListener('load', () => {
-      if (handwriting.naturalWidth > 1) {
+    function showHandwritingIfReady() {
+      if (handwriting.complete && handwriting.naturalWidth > 1) {
         handwriting.style.display = 'block';
         placeholder.style.display = 'none';
-      }
-    });
+      }  
+    }
+    handwriting.addEventListener('load', showHandwritingIfReady);
+    showHandwritingIfReady();    
     handwriting.addEventListener('error', () => {
       handwriting.style.display = 'none';
     });
