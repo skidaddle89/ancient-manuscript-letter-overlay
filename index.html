@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211a13">
+  <meta name="description" content="A handwritten letter, preserved like an ancient manuscript.">
+  <title>A Letter Awaits</title>
+  <style>
+    :root {
+      --night: #211a13;
+      --night-2: #302419;
+      --gold: #c8a36b;
+      --ink: #392718;
+      --paper: #d8bd83;
+      --paper-light: #ead6a5;
+      --paper-dark: #a9844e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #eadfc9;
+      background:
+        radial-gradient(ellipse at 50% 22%, rgba(125, 87, 45, .24), transparent 45%),
+        radial-gradient(ellipse at 50% 100%, rgba(0,0,0,.5), transparent 55%),
+        linear-gradient(145deg, #2b2118, var(--night) 55%, #17120e);
+      font-family: Georgia, "Times New Roman", serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    .scene {
+      width: min(100% - 32px, 920px);
+      margin: 0 auto;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 58px 0 44px;
+      position: relative;
+    }
+    .eyebrow {
+      color: #c9ad7b;
+      text-transform: uppercase;
+      letter-spacing: .28em;
+      font: 10px/1.6 Arial, sans-serif;
+      margin: 0 0 18px;
+      text-align: center;
+    }
+    h1 {
+      font-weight: 400;
+      font-size: clamp(2rem, 6vw, 3.7rem);
+      letter-spacing: .015em;
+      line-height: 1.1;
+      text-align: center;
+      margin: 0;
+      color: #f0e3c9;
+      text-shadow: 0 2px 24px rgba(0,0,0,.45);
+    }
+    .intro {
+      max-width: 430px;
+      color: #c9b99f;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 18px 0 34px;
+    }
+    .scroll-stage {
+      width: min(100%, 660px);
+      position: relative;
+      perspective: 1200px;
+      filter: drop-shadow(0 28px 25px rgba(0,0,0,.38));
+    }
+    .scroll {
+      position: relative;
+      width: 100%;
+      padding: 0 18px;
+      transform-style: preserve-3d;
+    }
+    .roller {
+      height: 27px;
+      width: 100%;
+      position: relative;
+      z-index: 3;
+      border-radius: 50% / 48%;
+      background:
+        linear-gradient(90deg, #76502b, #d4b477 12%, #a77a42 24%, #e0c48b 50%, #9b703d 78%, #d1b078 91%, #684626),
+        repeating-linear-gradient(0deg, rgba(65,37,14,.18) 0 1px, transparent 1px 4px);
+      box-shadow: inset 0 4px 5px rgba(255,241,190,.35), inset 0 -5px 7px rgba(46,26,9,.55), 0 3px 7px rgba(0,0,0,.45);
+    }
+    .roller.bottom { margin-top: -1px; }
+    .paper-window {
+      overflow: hidden;
+      max-height: 0;
+      opacity: .3;
+      transform-origin: top center;
+      transition: max-height 2.1s cubic-bezier(.2,.75,.2,1), opacity 1.2s ease;
+      position: relative;
+      z-index: 1;
+    }
+    .scroll.open .paper-window {
+      max-height: 5000px;
+      opacity: 1;
+    }
+    .paper {
+      position: relative;
+      min-height: 520px;
+      padding: clamp(28px, 5vw, 48px) clamp(22px, 6vw, 56px);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 13% 8%, rgba(255,241,177,.58), transparent 28%),
+        radial-gradient(ellipse at 88% 72%, rgba(91,48,15,.23), transparent 34%),
+        radial-gradient(ellipse at 45% 45%, transparent 48%, rgba(96,54,17,.12) 100%),
+        repeating-linear-gradient(2deg, rgba(92,54,22,.065) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(91deg, rgba(255,239,181,.09) 0 1px, transparent 1px 8px),
+        linear-gradient(105deg, #c99c50, #e4c77d 18%, #d9b56b 54%, #c69a4e 100%);
+      box-shadow: inset 0 0 34px rgba(83,43,13,.34), inset 0 0 5px rgba(255,239,183,.52);
+      /* Code-generated torn/deckled silhouette: no paper photo needed. */
+      clip-path: polygon(
+        1.2% 0, 5% .8%, 9% .1%, 13% 1%, 18% .2%, 22% .9%, 27% .1%, 31% .7%, 36% .2%, 41% 1%, 46% .1%, 51% .7%, 56% .1%, 61% .8%, 66% .2%, 71% .9%, 76% .1%, 81% .7%, 86% .1%, 91% .8%, 96% .2%, 99% 1%,
+        100% 4%, 98.9% 7%, 100% 10%, 99.1% 13%, 100% 16%, 98.8% 19%, 99.7% 22%, 98.9% 26%, 100% 29%, 99% 33%, 100% 37%, 98.8% 41%, 99.8% 45%, 98.9% 49%, 100% 53%, 98.7% 57%, 99.8% 61%, 98.9% 65%, 100% 69%, 98.8% 73%, 99.8% 77%, 98.9% 81%, 100% 85%, 98.8% 89%, 99.8% 93%, 98.7% 97%, 100% 100%,
+        95% 99.1%, 91% 100%, 86% 99.2%, 81% 100%, 76% 99.1%, 71% 100%, 66% 99.2%, 61% 100%, 56% 99.1%, 51% 100%, 46% 99.2%, 41% 100%, 36% 99.1%, 31% 100%, 26% 99.2%, 21% 100%, 16% 99.1%, 11% 100%, 6% 99.2%, 1% 100%,
+        0 96%, 1.1% 92%, 0 88%, 1% 84%, 0 80%, 1.1% 76%, 0 72%, 1% 68%, 0 64%, 1.1% 60%, 0 56%, 1% 52%, 0 48%, 1.1% 44%, 0 40%, 1% 36%, 0 32%, 1.1% 28%, 0 24%, 1% 20%, 0 16%, 1.1% 12%, 0 8%, 1% 4%
+      );
+    }
+    .paper::before, .paper::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      inset: 10px 13px;
+      border-top: 1px solid rgba(102,65,29,.11);
+      border-bottom: 1px solid rgba(102,65,29,.1);
+      opacity: .55;
+    }
+    .paper::after {
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 0 0, rgba(77,45,19,.18), transparent 17%),
+        radial-gradient(ellipse at 100% 100%, rgba(77,45,19,.13), transparent 20%);
+      mix-blend-mode: multiply;
+    }
+    .letter-inner { position: relative; z-index: 1; }
+    .letter-date {
+      text-align: right;
+      font-style: italic;
+      color: rgba(57,39,24,.75);
+      font-size: 14px;
+      margin-bottom: 38px;
+    }
+    .letter-heading {
+      text-align: center;
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      font-weight: 400;
+      font-style: italic;
+      margin: 0 0 28px;
+    }
+    .letter-placeholder {
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: center;
+      font-style: italic;
+      line-height: 1.9;
+      color: rgba(57,39,24,.8);
+      font-size: 16px;
+    }
+    .letter-placeholder small {
+      display: block;
+      font: 10px/1.7 Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-top: 20px;
+      opacity: .7;
+    }
+    #handwriting {
+      display: none;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: center top;
+      mix-blend-mode: multiply;
+      filter: sepia(.08) contrast(1.08);
+      position: relative;
+      z-index: 2;
+    }
+    .paper-flourish {
+      position: absolute;
+      width: clamp(92px, 22%, 150px);
+      height: auto;
+      color: rgba(79, 47, 20, .78);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .paper-flourish.top { right: 3%; top: 2%; }
+    .paper-flourish.bottom { left: 3%; bottom: 2%; transform: rotate(180deg); }
+    .letter-inner { position: relative; z-index: 2; }
+    .closing {
+      text-align: center;
+      margin: 40px auto 0;
+      font-style: italic;
+      font-size: 17px;
+      color: rgba(57,39,24,.85);
+    }
+    .signature-image {
+      display: none;
+      max-width: min(230px, 70%);
+      max-height: 100px;
+      object-fit: contain;
+      margin: 12px auto 0;
+      mix-blend-mode: multiply;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    button {
+      appearance: none;
+      border: 1px solid rgba(204,173,122,.6);
+      border-radius: 2px;
+      padding: 13px 23px;
+      color: #ead9b8;
+      background: rgba(91,64,38,.36);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .25s ease, border-color .25s ease, transform .25s ease;
+    }
+    button:hover { background: rgba(145,104,57,.35); border-color: #d4b47d; transform: translateY(-1px); }
+    button:focus-visible { outline: 2px solid #e2c58f; outline-offset: 4px; }
+    button.secondary { background: transparent; border-color: rgba(204,173,122,.3); color: #c8b99f; }
+    .hint {
+      min-height: 20px;
+      margin: 17px 0 0;
+      text-align: center;
+      color: #a99678;
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+    .footer {
+      margin-top: auto;
+      padding-top: 52px;
+      color: rgba(201,173,123,.55);
+      font: 9px Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      text-align: center;
+    }
+    .scroll.open + .controls .open-button { display: none; }
+    .close-button { display: none; }
+    .scroll.open + .controls .close-button { display: inline-block; }
+    .scroll.open .paper-window { max-height: 5000px; }
+    @media (max-width: 560px) {
+      .scene { width: min(100% - 20px, 920px); padding-top: 42px; }
+      .scroll { padding: 0 7px; }
+      .paper { min-height: 460px; padding: 38px 24px; }
+      .intro { font-size: 14px; margin-bottom: 26px; }
+      .roller { height: 22px; }
+      .letter-date { margin-bottom: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <p class="eyebrow">A message, carried across distance</p>
+    <h1>A letter awaits you.</h1>
+    <p class="intro">Some words deserve more than a passing moment.<br>Take your time, and open what has been written for you.</p>
+
+    <section class="scroll-stage" aria-label="An ancient manuscript scroll">
+      <div class="scroll" id="scroll">
+        <div class="roller" aria-hidden="true"></div>
+        <div class="paper-window" id="paperWindow">
+          <article class="paper">
+            <svg class="paper-flourish top" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+              <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 208C45 176 65 143 83 111S125 53 166 12"/><path d="M63 145C26 145 22 116 47 104C64 112 70 126 63 145Z"/><path d="M89 103C55 90 57 61 84 52C100 65 102 83 89 103Z"/><path d="M117 65C101 38 119 18 141 25C146 43 137 57 117 65Z"/><path d="M101 126C126 124 139 105 126 89C106 95 97 110 101 126Z"/><path d="M132 47C151 51 165 42 164 27C148 29 136 34 132 47Z"/><path d="M43 172C18 170 6 151 18 137C37 145 44 157 43 172Z"/><path d="M78 122C93 116 101 104 99 91"/><path d="M151 28C168 25 176 13 172 4C158 8 151 16 151 28Z"/>
+              </g>
+            </svg>
+            <svg class="paper-flourish bottom" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+              <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 208C45 176 65 143 83 111S125 53 166 12"/><path d="M63 145C26 145 22 116 47 104C64 112 70 126 63 145Z"/><path d="M89 103C55 90 57 61 84 52C100 65 102 83 89 103Z"/><path d="M117 65C101 38 119 18 141 25C146 43 137 57 117 65Z"/><path d="M101 126C126 124 139 105 126 89C106 95 97 110 101 126Z"/><path d="M132 47C151 51 165 42 164 27C148 29 136 34 132 47Z"/><path d="M43 172C18 170 6 151 18 137C37 145 44 157 43 172Z"/><path d="M78 122C93 116 101 104 99 91"/>
+              </g>
+            </svg>
+            <div class="letter-inner">
+              <div class="letter-date" id="letterDate">Written with care</div>
+              <h2 class="letter-heading" id="letterHeading">To someone dear</h2>
+
+              <p class="letter-placeholder" id="placeholder">
+                Your handwritten letter will appear here.
+                <small>Add your transparent handwriting scan as handwriting.png.</small>
+              </p>
+              <img id="handwriting" src="handwriting.png" alt="A handwritten letter">
+
+              <div class="closing" id="closing">
+                With warmth,
+                <img class="signature-image" id="signature" src="signature.png" alt="Handwritten signature">
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="roller bottom" aria-hidden="true"></div>
+      </div>
+      <div class="controls">
+        <button class="open-button" id="openButton" type="button">Unroll the letter</button>
+        <button class="close-button secondary" id="closeButton" type="button">Roll it away</button>
+      </div>
+      <p class="hint" id="hint" aria-live="polite">When you're ready, gently open the scroll.</p>
+    </section>
+
+    <footer class="footer">A private correspondence · Made with care</footer>
+  </main>
+
+  <script>
+    const scrollEl = document.getElementById('scroll');
+    const openButton = document.getElementById('openButton');
+    const closeButton = document.getElementById('closeButton');
+    const hint = document.getElementById('hint');
+    const handwriting = document.getElementById('handwriting');
+    const placeholder = document.getElementById('placeholder');
+    const signature = document.getElementById('signature');
+
+    openButton.addEventListener('click', () => {
+      scrollEl.classList.add('open');
+      hint.textContent = 'A letter, written especially for you.';
+      openButton.setAttribute('aria-expanded', 'true');
+    });
+
+    closeButton.addEventListener('click', () => {
+      scrollEl.classList.remove('open');
+      hint.textContent = 'The letter is gently rolled away.';
+      openButton.setAttribute('aria-expanded', 'false');
+      document.querySelector('.scroll-stage').scrollIntoView({behavior: 'smooth', block: 'center'});
+    });
+
+    handwriting.addEventListener('load', () => {
+      if (handwriting.naturalWidth > 1) {
+        handwriting.style.display = 'block';
+        placeholder.style.display = 'none';
+      }
+    });
+    handwriting.addEventListener('error', () => {
+      handwriting.style.display = 'none';
+    });
+    signature.addEventListener('load', () => {
+      if (signature.naturalWidth > 1) signature.style.display = 'block';
+    });
+    signature.addEventListener('error', () => {
+      signature.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
