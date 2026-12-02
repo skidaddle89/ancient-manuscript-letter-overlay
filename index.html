@@ -3,18 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#3c2a1b">
-  <meta name="description" content="A private handwritten letter, preserved on vintage parchment.">
+  <meta name="theme-color" content="#1e1510">
+  <meta name="description" content="A private handwritten letter, preserved on heavily aged folded parchment.">
   <title>A Letter Awaits</title>
   <style>
     :root {
-      --desk-base: #5b3e26;
-      --desk-deep: #2e1d11;
-      --ink: #2b1d12;
+      --ink: #24160c;
       --cream: #f4ebd8;
-      --muted: #d6c5a7;
-      --wax: #7a261d;
-      --wax-dark: #4f1610;
+      --wax: #7a241b;
+      --wax-dark: #4a130d;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -22,46 +19,50 @@
       margin: 0;
       min-height: 100vh;
       color: var(--cream);
-      background-color: #4a311e;
-      background-image:
-        radial-gradient(ellipse 75% 55% at 18% 8%, rgba(255, 238, 204, .28), transparent 62%),
-        radial-gradient(ellipse 95% 80% at 50% 100%, rgba(18, 10, 5, .58), transparent 68%),
-        repeating-linear-gradient(
-          91deg,
-          rgba(32, 18, 8, .10) 0px,
-          rgba(32, 18, 8, .10) 1px,
-          transparent 1px,
-          transparent 6px,
-          rgba(168, 122, 74, .06) 6px,
-          rgba(168, 122, 74, .06) 8px,
-          transparent 8px,
-          transparent 19px
-        ),
-        repeating-linear-gradient(
-          89deg,
-          rgba(26, 14, 6, .08) 0px,
-          transparent 2px,
-          transparent 11px,
-          rgba(140, 96, 54, .05) 13px,
-          transparent 15px,
-          transparent 31px
-        ),
-        linear-gradient(125deg, #6d4b2d 0%, #5a3c23 28%, #4b311c 58%, #3a2414 86%, #2c1b0f 100%);
+      background-color: #1c140e;
       font-family: Georgia, "Times New Roman", serif;
       overflow-x: hidden;
+      position: relative;
     }
-    body::before {
-      content: "";
+
+    /* ---------- Old Room Interior Backdrop (Fixed Full-Viewport SVG + Lighting) ---------- */
+    .room-backdrop {
       position: fixed;
       inset: 0;
+      z-index: 0;
       pointer-events: none;
-      opacity: .16;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 60% 55% at 22% 28%, rgba(236, 178, 96, .22), transparent 65%),
+        radial-gradient(ellipse 50% 45% at 80% 72%, rgba(214, 134, 58, .16), transparent 62%),
+        linear-gradient(180deg, #251b14 0%, #1c130d 62%, #140d08 100%);
+    }
+    .room-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .92;
+      filter: blur(.6px);
+    }
+    .room-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 75% 75% at 50% 45%, transparent 38%, rgba(10, 6, 3, .62) 100%),
+        linear-gradient(180deg, rgba(12, 7, 4, .32) 0%, transparent 22%, transparent 78%, rgba(10, 6, 3, .52) 100%);
+    }
+    .room-grain {
+      position: absolute;
+      inset: 0;
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
       mix-blend-mode: soft-light;
     }
 
     .scene {
-      width: min(100% - 28px, 860px);
+      width: min(100% - 24px, 880px);
       margin: 0 auto;
       min-height: 100svh;
       display: flex;
@@ -80,7 +81,7 @@
       font: 10px/1.6 Arial, sans-serif;
       margin: 0 0 14px;
       text-align: center;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, .5);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, .75);
     }
     h1 {
       font-weight: 400;
@@ -90,35 +91,37 @@
       text-align: center;
       margin: 0;
       color: #f7eedc;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, .52);
+      text-shadow: 0 3px 20px rgba(0, 0, 0, .78);
     }
     .intro {
       max-width: 440px;
-      color: #dfd0b6;
+      color: #e2d3b9;
       text-align: center;
       font-size: 15px;
       line-height: 1.75;
       margin: 14px 0 28px;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .72);
     }
 
+    /* ---------- Vintage Wax-Seal Passphrase Gate ---------- */
     .gate-card {
       width: min(100%, 440px);
       position: relative;
       padding: 36px 30px 32px;
       color: var(--ink);
       text-align: center;
-      background:
-        radial-gradient(ellipse at 14% 12%, rgba(255, 250, 236, .68), transparent 40%),
-        radial-gradient(ellipse at 86% 84%, rgba(122, 86, 44, .24), transparent 42%),
-        radial-gradient(ellipse at 50% 50%, transparent 56%, rgba(92, 62, 30, .20) 100%),
-        linear-gradient(155deg, #ede3cc 0%, #e1d2b3 52%, #d2be96 100%);
+      background-color: #dec99f;
+      background-image:
+        radial-gradient(ellipse at 14% 12%, rgba(255, 248, 226, .62), transparent 42%),
+        radial-gradient(ellipse at 86% 84%, rgba(102, 62, 22, .34), transparent 45%),
+        linear-gradient(180deg, transparent 49.4%, rgba(72, 42, 14, .18) 50%, rgba(255, 246, 224, .22) 50.6%, transparent 51.4%),
+        linear-gradient(155deg, #ead9b4 0%, #dcc393 52%, #c7a670 100%);
       box-shadow:
-        0 26px 46px rgba(14, 7, 2, .56),
-        0 6px 14px rgba(14, 7, 2, .35),
-        inset 0 0 28px rgba(96, 62, 26, .28),
-        inset 0 0 3px rgba(255, 250, 236, .75);
-      border: 1px solid rgba(98, 66, 32, .35);
+        0 28px 52px rgba(8, 4, 1, .72),
+        0 8px 18px rgba(8, 4, 1, .45),
+        inset 0 0 34px rgba(86, 50, 16, .42),
+        inset 0 0 4px rgba(48, 24, 6, .45);
+      border: 1px solid rgba(82, 48, 18, .48);
       border-radius: 2px;
     }
     .gate-card::before {
@@ -126,8 +129,8 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: .22;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.4'/%3E%3C/svg%3E");
+      opacity: .28;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.45'/%3E%3C/svg%3E");
       mix-blend-mode: multiply;
     }
     .gate-card > * { position: relative; z-index: 1; }
@@ -139,7 +142,7 @@
       background:
         radial-gradient(circle at 32% 30%, #ab3d2e, var(--wax) 55%, var(--wax-dark) 100%);
       box-shadow:
-        0 6px 14px rgba(32, 12, 6, .42),
+        0 6px 14px rgba(32, 12, 6, .46),
         inset 0 2px 5px rgba(255, 198, 178, .35),
         inset 0 -3px 6px rgba(38, 8, 4, .55);
       display: grid;
@@ -153,13 +156,13 @@
       font-size: 22px;
       font-weight: 400;
       font-style: italic;
-      color: #2c1e12;
+      color: #26170c;
     }
     .gate-copy {
       margin: 0 0 22px;
       font-size: 14px;
       line-height: 1.65;
-      color: rgba(45, 30, 17, .82);
+      color: rgba(42, 26, 12, .85);
     }
     .gate-form {
       display: flex;
@@ -170,9 +173,9 @@
       width: 100%;
       padding: 12px 14px;
       font: 15px Georgia, "Times New Roman", serif;
-      color: #2b1d12;
-      background: rgba(255, 251, 240, .72);
-      border: 1px solid rgba(92, 60, 28, .45);
+      color: #24160c;
+      background: rgba(255, 249, 232, .74);
+      border: 1px solid rgba(86, 52, 20, .52);
       border-radius: 2px;
       text-align: center;
       letter-spacing: .06em;
@@ -181,21 +184,21 @@
     }
     .gate-input:focus {
       border-color: #6b3d1e;
-      background: rgba(255, 252, 244, .92);
-      box-shadow: 0 0 0 3px rgba(122, 74, 34, .18);
+      background: rgba(255, 252, 242, .94);
+      box-shadow: 0 0 0 3px rgba(122, 74, 34, .22);
     }
     .gate-btn {
       appearance: none;
-      border: 1px solid rgba(72, 20, 14, .7);
+      border: 1px solid rgba(72, 20, 14, .75);
       border-radius: 2px;
       padding: 13px 22px;
       color: #f6ead6;
-      background: linear-gradient(180deg, #872e23, #661e16);
+      background: linear-gradient(180deg, #872e23, #621b13);
       font: 11px Arial, sans-serif;
       letter-spacing: .18em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(32, 12, 6, .28);
+      box-shadow: 0 4px 10px rgba(32, 12, 6, .35);
       transition: transform .2s ease, filter .2s ease;
     }
     .gate-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
@@ -209,10 +212,11 @@
     }
     .hidden { display: none !important; }
 
+    /* ---------- Heavily Aged Folded Parchment Stack Stage ---------- */
     .scroll-stage {
-      width: min(100%, 700px);
+      width: min(100%, 730px);
       position: relative;
-      filter: drop-shadow(0 26px 30px rgba(15, 8, 3, .55));
+      filter: drop-shadow(0 28px 34px rgba(8, 4, 1, .72));
     }
     .scroll {
       position: relative;
@@ -220,25 +224,24 @@
     }
     .roller {
       height: 22px;
-      width: calc(100% + 16px);
-      margin-left: -8px;
+      width: 100%;
       position: relative;
-      z-index: 3;
+      z-index: 4;
       border-radius: 50% / 48%;
       background:
-        linear-gradient(90deg, #3c2413, #7a5432 14%, #5a3a20 30%, #8e6742 52%, #59391f 76%, #7d5734 90%, #341e0f),
-        repeating-linear-gradient(0deg, rgba(25, 13, 5, .22) 0 1px, transparent 1px 4px);
+        linear-gradient(90deg, #2d1a0d, #6b4628 14%, #4b2f18 30%, #835c38 52%, #4a2d17 76%, #6e4829 90%, #261409),
+        repeating-linear-gradient(0deg, rgba(20, 10, 4, .26) 0 1px, transparent 1px 4px);
       box-shadow:
-        inset 0 3px 4px rgba(255, 232, 194, .28),
-        inset 0 -4px 6px rgba(22, 10, 3, .65),
-        0 4px 9px rgba(0, 0, 0, .48);
+        inset 0 3px 4px rgba(255, 232, 194, .26),
+        inset 0 -4px 6px rgba(18, 8, 2, .72),
+        0 5px 12px rgba(0, 0, 0, .58);
     }
     .roller.bottom { margin-top: -2px; }
 
     .paper-window {
       overflow: hidden;
       max-height: 0;
-      opacity: .25;
+      opacity: .2;
       transform-origin: top center;
       transition: max-height 1.8s cubic-bezier(.2, .75, .2, 1), opacity 1.1s ease;
       position: relative;
@@ -248,54 +251,109 @@
       opacity: 1;
     }
 
+    /* Stack container gives breathing room so underlying antique sheets peek out cleanly */
+    .paper-stack {
+      position: relative;
+      padding: 18px 20px;
+    }
+
+    /* Underlying antique parchment pages peeking out at slight angles */
+    .under-sheet {
+      position: absolute;
+      inset: 16px 18px;
+      pointer-events: none;
+      background-color: #c8a670;
+      background-image:
+        radial-gradient(ellipse at 12% 10%, rgba(84, 46, 14, .48), transparent 40%),
+        radial-gradient(ellipse at 90% 88%, rgba(68, 36, 10, .54), transparent 44%),
+        radial-gradient(ellipse at 86% 12%, rgba(96, 54, 16, .38), transparent 36%),
+        linear-gradient(128deg, #b89156 0%, #d8bc89 36%, #c6a167 70%, #9f753d 100%);
+      box-shadow:
+        0 12px 24px rgba(8, 4, 1, .56),
+        inset 0 0 38px rgba(62, 32, 8, .55),
+        inset 0 0 3px rgba(34, 16, 4, .65);
+      border: 1px solid rgba(68, 38, 12, .55);
+    }
+    .under-sheet.sheet-back {
+      z-index: 0;
+      transform: rotate(-1.9deg) translate(-5px, 3px);
+      filter: brightness(.84) contrast(1.06);
+    }
+    .under-sheet.sheet-mid {
+      z-index: 1;
+      transform: rotate(1.5deg) translate(5px, -2px);
+      filter: brightness(.92) contrast(1.04);
+    }
+
+    /* Main heavily aged, deeply creased folded letter sheet */
     .paper {
       position: relative;
-      padding: clamp(26px, 5vw, 48px) clamp(20px, 5.5vw, 48px);
+      z-index: 2;
+      padding: clamp(26px, 5vw, 46px) clamp(20px, 5.5vw, 46px);
       color: var(--ink);
-      background-color: #dfd2b5;
+      background-color: #dec89c;
       background-image:
-        radial-gradient(ellipse 32% 14% at 10% 5%, rgba(112, 72, 32, .30), transparent 68%),
-        radial-gradient(ellipse 24% 12% at 88% 7%, rgba(126, 82, 36, .24), transparent 66%),
-        radial-gradient(ellipse 30% 16% at 86% 92%, rgba(118, 76, 32, .32), transparent 68%),
-        radial-gradient(ellipse 26% 14% at 14% 94%, rgba(108, 68, 28, .26), transparent 66%),
-        radial-gradient(circle at 76% 18%, rgba(138, 92, 42, .16), transparent 11%),
-        radial-gradient(circle at 18% 62%, rgba(125, 82, 36, .12), transparent 14%),
-        radial-gradient(circle at 82% 72%, rgba(132, 88, 40, .15), transparent 12%),
-        radial-gradient(ellipse 65% 45% at 32% 24%, rgba(255, 250, 234, .56), transparent 65%),
-        linear-gradient(180deg, transparent 32.6%, rgba(88, 58, 26, .11) 33%, rgba(255, 250, 236, .22) 33.3%, transparent 33.8%),
-        linear-gradient(180deg, transparent 65.6%, rgba(88, 58, 26, .10) 66%, rgba(255, 250, 236, .20) 66.3%, transparent 66.8%),
-        linear-gradient(90deg, transparent 49.5%, rgba(88, 58, 26, .07) 50%, rgba(255, 250, 236, .16) 50.3%, transparent 50.8%),
-        linear-gradient(112deg, #d7c59f 0%, #ebe1c8 22%, #e4d7b8 54%, #d6c39c 86%, #cbb488 100%);
+        /* Deep aged water/tea stains, dark foxing spots, and scorched corner blotches */
+        radial-gradient(ellipse 28% 12% at 8% 4%, rgba(92, 52, 16, .44), transparent 68%),
+        radial-gradient(ellipse 26% 14% at 92% 5%, rgba(84, 44, 12, .48), transparent 65%),
+        radial-gradient(ellipse 32% 14% at 90% 94%, rgba(94, 52, 16, .46), transparent 68%),
+        radial-gradient(ellipse 28% 14% at 10% 95%, rgba(86, 46, 14, .42), transparent 66%),
+        radial-gradient(circle at 43% 36%, rgba(78, 44, 14, .34) 0%, rgba(78, 44, 14, .18) 2.2%, transparent 4.5%),
+        radial-gradient(circle at 36% 79%, rgba(72, 38, 12, .32) 0%, rgba(72, 38, 12, .14) 2.5%, transparent 5%),
+        radial-gradient(circle at 6% 58%, rgba(68, 36, 10, .42) 0%, rgba(68, 36, 10, .18) 2.4%, transparent 4.8%),
+        radial-gradient(circle at 95% 52%, rgba(74, 40, 12, .38) 0%, rgba(74, 40, 12, .15) 2.2%, transparent 4.6%),
+        radial-gradient(ellipse 22% 18% at 22% 28%, rgba(138, 92, 40, .20), transparent 65%),
+        radial-gradient(ellipse 24% 20% at 78% 66%, rgba(128, 84, 34, .22), transparent 65%),
+        /* Brighter weathered paper highlights between folds */
+        radial-gradient(ellipse 46% 34% at 28% 18%, rgba(255, 248, 224, .54), transparent 65%),
+        radial-gradient(ellipse 44% 34% at 68% 44%, rgba(255, 246, 220, .40), transparent 66%),
+        /* Crisp, deep folded-letter crease grid (vertical + horizontal folds like an old pocketed letter) */
+        linear-gradient(90deg,
+          transparent 24.4%, rgba(62, 34, 10, .26) 24.8%, rgba(42, 20, 4, .42) 25%, rgba(255, 248, 224, .32) 25.3%, transparent 26.2%,
+          transparent 49.3%, rgba(62, 34, 10, .32) 49.8%, rgba(38, 18, 4, .52) 50%, rgba(255, 248, 224, .36) 50.3%, transparent 51.3%,
+          transparent 74.4%, rgba(62, 34, 10, .26) 74.8%, rgba(42, 20, 4, .42) 75%, rgba(255, 248, 224, .32) 75.3%, transparent 76.2%
+        ),
+        linear-gradient(180deg,
+          transparent 24.6%, rgba(62, 34, 10, .22) 24.9%, rgba(42, 20, 4, .38) 25%, rgba(255, 248, 224, .28) 25.2%, transparent 25.8%,
+          transparent 49.5%, rgba(62, 34, 10, .30) 49.9%, rgba(36, 16, 4, .50) 50%, rgba(255, 248, 224, .34) 50.2%, transparent 50.9%,
+          transparent 74.6%, rgba(62, 34, 10, .22) 74.9%, rgba(42, 20, 4, .38) 75%, rgba(255, 248, 224, .28) 75.2%, transparent 75.8%
+        ),
+        /* Rich antique parchment base gradient */
+        linear-gradient(110deg, #cfb17c 0%, #ead9b2 18%, #e1ca9c 50%, #d2b480 82%, #c19c63 100%);
       box-shadow:
-        inset 0 0 42px rgba(92, 56, 20, .38),
-        inset 0 0 12px rgba(68, 38, 12, .34),
-        inset 0 0 2px rgba(48, 24, 6, .45);
+        0 14px 28px rgba(8, 4, 1, .52),
+        inset 0 0 54px rgba(74, 40, 12, .52),
+        inset 0 0 14px rgba(52, 26, 6, .46),
+        inset 0 0 2px rgba(34, 16, 4, .65);
+      /* Subtle worn/rugged edges with tiny fold-seam nicks */
       clip-path: polygon(
-        0.4% 2px, 6% 0px, 14% 3px, 22% 1px, 31% 3px, 40% 0px, 49% 2px, 58% 0px, 68% 3px, 78% 1px, 88% 2px, 96% 0px, 99.6% 3px,
-        100% 6%, 99.4% 13%, 100% 21%, 99.5% 29%, 100% 38%, 99.3% 47%, 100% 56%, 99.5% 65%, 100% 74%, 99.4% 83%, 100% 91%, 99.6% 98%, 99.4% 100%,
-        92% calc(100% - 2px), 83% 100%, 73% calc(100% - 3px), 63% 100%, 53% calc(100% - 2px), 43% 100%, 33% calc(100% - 3px), 23% 100%, 13% calc(100% - 2px), 4% 100%, 0.4% calc(100% - 2px),
-        0% 93%, 0.6% 85%, 0% 77%, 0.5% 68%, 0% 59%, 0.7% 50%, 0% 41%, 0.5% 32%, 0% 23%, 0.6% 14%, 0% 7%
+        0.5% 2px, 12% 0px, 24.6% 2px, 25% 7px, 25.4% 1px, 38% 3px, 49.6% 1px, 50% 8px, 50.4% 2px, 64% 0px, 74.6% 2px, 75% 6px, 75.4% 1px, 88% 3px, 99.5% 1px,
+        100% 10%, 99.4% 24.7%, 98.8% 25%, 99.5% 25.3%, 100% 38%, 99.4% 49.7%, 98.5% 50%, 99.4% 50.3%, 100% 64%, 99.5% 74.7%, 98.9% 75%, 99.5% 75.3%, 100% 89%, 99.4% 100%,
+        88% calc(100% - 2px), 75.4% 100%, 75% calc(100% - 6px), 74.6% 100%, 62% calc(100% - 3px), 50.4% 100%, 50% calc(100% - 8px), 49.6% 100%, 36% calc(100% - 2px), 25.4% 100%, 25% calc(100% - 6px), 24.6% 100%, 12% calc(100% - 2px), 0.5% 100%,
+        0% 90%, 0.6% 75.3%, 1.2% 75%, 0.5% 74.7%, 0% 62%, 0.6% 50.3%, 1.4% 50%, 0.6% 49.7%, 0% 36%, 0.5% 25.3%, 1.1% 25%, 0.5% 24.7%, 0% 12%
       );
     }
+    /* Heavy organic antique paper fiber & mottled age grain */
     .paper::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: .28;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.45'/%3E%3C/svg%3E");
+      opacity: .34;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.52'/%3E%3C/svg%3E");
       mix-blend-mode: multiply;
     }
+    /* Burnished darkened edges & subtle scorched border vignette */
     .paper::after {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse at 0 0, rgba(72, 42, 14, .26), transparent 20%),
-        radial-gradient(ellipse at 100% 0, rgba(72, 42, 14, .22), transparent 20%),
-        radial-gradient(ellipse at 0 100%, rgba(72, 42, 14, .24), transparent 20%),
-        radial-gradient(ellipse at 100% 100%, rgba(72, 42, 14, .28), transparent 22%);
+        radial-gradient(ellipse at 0 0, rgba(58, 30, 8, .38), transparent 22%),
+        radial-gradient(ellipse at 100% 0, rgba(58, 30, 8, .36), transparent 22%),
+        radial-gradient(ellipse at 0 100%, rgba(58, 30, 8, .36), transparent 22%),
+        radial-gradient(ellipse at 100% 100%, rgba(58, 30, 8, .42), transparent 24%);
       mix-blend-mode: multiply;
     }
 
@@ -306,7 +364,7 @@
       text-align: center;
       font-style: italic;
       line-height: 1.9;
-      color: rgba(48, 32, 18, .78);
+      color: rgba(44, 28, 14, .82);
       font-size: 16px;
     }
     .letter-pages {
@@ -322,7 +380,7 @@
       object-fit: contain;
       object-position: center top;
       mix-blend-mode: multiply;
-      filter: sepia(.12) contrast(1.1);
+      filter: sepia(.16) contrast(1.14);
       position: relative;
       z-index: 2;
     }
@@ -341,44 +399,44 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin-top: 26px;
+      margin-top: 24px;
     }
     .action-btn {
       appearance: none;
-      border: 1px solid rgba(232, 206, 162, .55);
+      border: 1px solid rgba(232, 206, 162, .58);
       border-radius: 2px;
       padding: 13px 24px;
       color: #f4e6cb;
-      background: rgba(44, 26, 14, .62);
+      background: rgba(34, 20, 10, .72);
       font: 11px Arial, sans-serif;
       letter-spacing: .17em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(15, 7, 2, .35);
+      box-shadow: 0 8px 18px rgba(8, 4, 1, .52);
       transition: background .25s ease, border-color .25s ease, transform .25s ease;
     }
-    .action-btn:hover { background: rgba(74, 44, 24, .75); border-color: #ebd2a4; transform: translateY(-1px); }
+    .action-btn:hover { background: rgba(68, 40, 20, .85); border-color: #ebd2a4; transform: translateY(-1px); }
     .action-btn:focus-visible { outline: 2px solid #ebd2a4; outline-offset: 4px; }
-    .action-btn.secondary { background: rgba(34, 20, 10, .42); border-color: rgba(232, 206, 162, .34); color: #decaa6; }
+    .action-btn.secondary { background: rgba(24, 14, 8, .58); border-color: rgba(232, 206, 162, .36); color: #decaa6; }
 
     .hint {
       min-height: 20px;
       margin: 15px 0 0;
       text-align: center;
-      color: #d9c5a2;
+      color: #decab0;
       font-size: 12px;
       letter-spacing: .04em;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, .5);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, .75);
     }
     .footer {
       margin-top: auto;
       padding-top: 44px;
-      color: rgba(232, 212, 178, .62);
+      color: rgba(232, 212, 178, .64);
       font: 9px Arial, sans-serif;
       text-transform: uppercase;
       letter-spacing: .2em;
       text-align: center;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .75);
     }
 
     .scroll.open + .controls .open-button { display: none; }
@@ -386,10 +444,12 @@
     .scroll.open + .controls .close-button { display: inline-block; }
 
     @media (max-width: 560px) {
-      .scene { width: min(100% - 18px, 860px); padding-top: 34px; }
+      .scene { width: min(100% - 14px, 880px); padding-top: 32px; }
       .gate-card { padding: 30px 22px 26px; }
+      .paper-stack { padding: 12px 10px; }
+      .under-sheet { inset: 10px 8px; }
       .paper { padding: 24px 16px; }
-      .roller { height: 19px; width: calc(100% + 10px); margin-left: -5px; }
+      .roller { height: 19px; }
       .intro { font-size: 14px; margin-bottom: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -398,6 +458,133 @@
   </style>
 </head>
 <body>
+  <!-- Old Vintage Study / Room Interior Backdrop -->
+  <div class="room-backdrop" aria-hidden="true">
+    <svg class="room-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3a2b1f"/>
+          <stop offset="45%" stop-color="#281d15"/>
+          <stop offset="100%" stop-color="#17100b"/>
+        </linearGradient>
+        <radialGradient id="winGlow" cx="18%" cy="32%" r="48%">
+          <stop offset="0%" stop-color="#f2c47e" stop-opacity=".42"/>
+          <stop offset="45%" stop-color="#b97b3c" stop-opacity=".14"/>
+          <stop offset="100%" stop-color="#1c130c" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="candleGlow" cx="84%" cy="62%" r="28%">
+          <stop offset="0%" stop-color="#ffca72" stop-opacity=".44"/>
+          <stop offset="35%" stop-color="#c97428" stop-opacity=".16"/>
+          <stop offset="100%" stop-color="#1c130c" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="wainscotGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2c1d13"/>
+          <stop offset="100%" stop-color="#170f09"/>
+        </linearGradient>
+        <linearGradient id="floorDesk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2a1b10"/>
+          <stop offset="100%" stop-color="#120b06"/>
+        </linearGradient>
+        <pattern id="wallpaperStripe" width="48" height="48" patternUnits="userSpaceOnUse">
+          <rect width="24" height="48" fill="rgba(255,220,170,.018)"/>
+          <line x1="24" y1="0" x2="24" y2="48" stroke="rgba(0,0,0,.16)" stroke-width="1"/>
+        </pattern>
+      </defs>
+
+      <!-- Aged Plaster / Striped Vintage Wallpaper Wall -->
+      <rect width="1440" height="900" fill="url(#wallGrad)"/>
+      <rect width="1440" height="620" fill="url(#wallpaperStripe)"/>
+
+      <!-- Crown Molding -->
+      <rect x="0" y="0" width="1440" height="36" fill="#20150e"/>
+      <line x1="0" y1="36" x2="1440" y2="36" stroke="#473222" stroke-width="2"/>
+      <line x1="0" y1="42" x2="1440" y2="42" stroke="#130b06" stroke-width="2"/>
+
+      <!-- Tall Old Paned Window on Left -->
+      <g opacity=".82">
+        <rect x="78" y="88" width="236" height="410" fill="#18100a" stroke="#3c281a" stroke-width="10"/>
+        <rect x="92" y="102" width="208" height="382" fill="#5e432a" opacity=".55"/>
+        <rect x="92" y="102" width="208" height="382" fill="url(#winGlow)"/>
+        <!-- Window Muntins -->
+        <line x1="196" y1="102" x2="196" y2="484" stroke="#22160e" stroke-width="8"/>
+        <line x1="92" y1="230" x2="300" y2="230" stroke="#22160e" stroke-width="8"/>
+        <line x1="92" y1="358" x2="300" y2="358" stroke="#22160e" stroke-width="8"/>
+        <!-- Heavy Draped Curtain Left -->
+        <path d="M56 76 Q116 210 98 370 Q90 460 112 530 L42 530 L42 76 Z" fill="#1b110c" opacity=".9"/>
+        <!-- Window Sill -->
+        <rect x="64" y="496" width="264" height="18" fill="#2d1d12" stroke="#493221" stroke-width="1.5"/>
+      </g>
+
+      <!-- Antique Framed Painting / Mirror on Back Wall -->
+      <g opacity=".7">
+        <rect x="590" y="132" width="260" height="310" fill="#1a120c" stroke="#4d3520" stroke-width="12"/>
+        <rect x="606" y="148" width="228" height="278" fill="#241a13" stroke="#755534" stroke-width="2"/>
+        <ellipse cx="720" cy="276" rx="74" ry="96" fill="#322317" opacity=".55"/>
+      </g>
+
+      <!-- Tall Antique Bookshelf on Right -->
+      <g opacity=".84">
+        <rect x="1090" y="96" width="276" height="520" fill="#160f0a" stroke="#342215" stroke-width="10"/>
+        <!-- Shelves -->
+        <rect x="1096" y="210" width="264" height="12" fill="#2e1e12"/>
+        <rect x="1096" y="330" width="264" height="12" fill="#2e1e12"/>
+        <rect x="1096" y="450" width="264" height="12" fill="#2e1e12"/>
+        <!-- Old Leather Books Silhouettes -->
+        <g fill="#3b2216" opacity=".88">
+          <rect x="1112" y="132" width="22" height="78"/>
+          <rect x="1138" y="142" width="18" height="68" fill="#4b321d"/>
+          <rect x="1160" y="126" width="26" height="84" fill="#2f251b"/>
+          <rect x="1192" y="148" width="20" height="62" fill="#54291c"/>
+          <rect x="1216" y="136" width="24" height="74" fill="#3a2a1a"/>
+          <rect x="1256" y="140" width="20" height="70" transform="rotate(-7 1256 210)" fill="#492c1b"/>
+          <rect x="1116" y="246" width="24" height="84" fill="#462b1b"/>
+          <rect x="1144" y="260" width="18" height="70" fill="#2f2419"/>
+          <rect x="1166" y="252" width="26" height="78" fill="#53331e"/>
+          <rect x="1198" y="264" width="22" height="66" fill="#392116"/>
+          <rect x="1236" y="254" width="22" height="76" fill="#442d1a"/>
+          <rect x="1272" y="268" width="54" height="18" fill="#4d311d"/>
+          <rect x="1276" y="288" width="48" height="18" fill="#342317"/>
+          <rect x="1270" y="308" width="58" height="22" fill="#562d1e"/>
+          <rect x="1114" y="368" width="20" height="82" fill="#352518"/>
+          <rect x="1138" y="376" width="26" height="74" fill="#4c2c1b"/>
+          <rect x="1168" y="362" width="22" height="88" fill="#3d2b1c"/>
+          <rect x="1196" y="382" width="20" height="68" fill="#2e2116"/>
+        </g>
+      </g>
+
+      <!-- Wood Wainscoting Along Lower Wall -->
+      <rect x="0" y="590" width="1440" height="180" fill="url(#wainscotGrad)"/>
+      <line x1="0" y1="590" x2="1440" y2="590" stroke="#4d3522" stroke-width="3"/>
+      <g fill="none" stroke="#3a2718" stroke-width="2" opacity=".7">
+        <rect x="44" y="616" width="220" height="120"/>
+        <rect x="304" y="616" width="220" height="120"/>
+        <rect x="564" y="616" width="312" height="120"/>
+        <rect x="916" y="616" width="220" height="120"/>
+        <rect x="1176" y="616" width="220" height="120"/>
+      </g>
+
+      <!-- Warm Wooden Floor / Desk Foreground Edge -->
+      <rect x="0" y="758" width="1440" height="142" fill="url(#floorDesk)"/>
+      <line x1="0" y1="758" x2="1440" y2="758" stroke="#452d1c" stroke-width="2"/>
+
+      <!-- Brass Candlestick & Soft Warm Flame Glow on Right -->
+      <g opacity=".86">
+        <rect x="1200" y="576" width="16" height="58" rx="3" fill="#d9c6a3"/>
+        <ellipse cx="1208" cy="566" rx="6" ry="12" fill="#ffcf75"/>
+        <ellipse cx="1208" cy="569" rx="3" ry="6" fill="#fff5d6"/>
+        <rect x="1192" y="634" width="32" height="8" rx="2" fill="#6b4e29"/>
+        <rect x="1202" y="642" width="12" height="36" fill="#553c1e"/>
+        <ellipse cx="1208" cy="680" rx="28" ry="8" fill="#684a26"/>
+      </g>
+
+      <!-- Atmospheric Window & Candle Light Washes -->
+      <rect width="1440" height="900" fill="url(#winGlow)"/>
+      <rect width="1440" height="900" fill="url(#candleGlow)"/>
+    </svg>
+    <div class="room-vignette"></div>
+    <div class="room-grain"></div>
+  </div>
+
   <main class="scene">
     <p class="eyebrow">A private correspondence</p>
     <h1>A letter awaits you.</h1>
@@ -426,13 +613,17 @@
       <div class="scroll" id="scroll">
         <div class="roller" aria-hidden="true"></div>
         <div class="paper-window" id="paperWindow">
-          <article class="paper">
-            <div class="letter-inner">
-              <p class="letter-placeholder" id="placeholder">Loading your handwritten letter…</p>
-              <div class="letter-pages" id="letterPages"></div>
-              <img class="signature-image" id="signature" src="signature.png" alt="Handwritten signature">
-            </div>
-          </article>
+          <div class="paper-stack">
+            <div class="under-sheet sheet-back" aria-hidden="true"></div>
+            <div class="under-sheet sheet-mid" aria-hidden="true"></div>
+            <article class="paper">
+              <div class="letter-inner">
+                <p class="letter-placeholder" id="placeholder">Loading your handwritten letter…</p>
+                <div class="letter-pages" id="letterPages"></div>
+                <img class="signature-image" id="signature" src="signature.png" alt="Handwritten signature">
+              </div>
+            </article>
+          </div>
         </div>
         <div class="roller bottom" aria-hidden="true"></div>
       </div>
