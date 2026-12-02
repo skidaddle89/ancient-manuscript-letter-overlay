@@ -3,183 +3,316 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#211a13">
-  <meta name="description" content="A handwritten letter, preserved like an ancient manuscript.">
+  <meta name="theme-color" content="#3c2a1b">
+  <meta name="description" content="A private handwritten letter, preserved on vintage parchment.">
   <title>A Letter Awaits</title>
   <style>
     :root {
-      --night: #211a13;
-      --night-2: #302419;
-      --gold: #c8a36b;
-      --ink: #392718;
-      --paper: #d8bd83;
-      --paper-light: #ead6a5;
-      --paper-dark: #a9844e;
+      --desk-base: #5b3e26;
+      --desk-deep: #2e1d11;
+      --ink: #2b1d12;
+      --cream: #f4ebd8;
+      --muted: #d6c5a7;
+      --wax: #7a261d;
+      --wax-dark: #4f1610;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
-      color: #eadfc9;
-      background:
-        radial-gradient(ellipse at 50% 22%, rgba(125, 87, 45, .24), transparent 45%),
-        radial-gradient(ellipse at 50% 100%, rgba(0,0,0,.5), transparent 55%),
-        linear-gradient(145deg, #2b2118, var(--night) 55%, #17120e);
+      color: var(--cream);
+      background-color: #4a311e;
+      background-image:
+        radial-gradient(ellipse 75% 55% at 18% 8%, rgba(255, 238, 204, .28), transparent 62%),
+        radial-gradient(ellipse 95% 80% at 50% 100%, rgba(18, 10, 5, .58), transparent 68%),
+        repeating-linear-gradient(
+          91deg,
+          rgba(32, 18, 8, .10) 0px,
+          rgba(32, 18, 8, .10) 1px,
+          transparent 1px,
+          transparent 6px,
+          rgba(168, 122, 74, .06) 6px,
+          rgba(168, 122, 74, .06) 8px,
+          transparent 8px,
+          transparent 19px
+        ),
+        repeating-linear-gradient(
+          89deg,
+          rgba(26, 14, 6, .08) 0px,
+          transparent 2px,
+          transparent 11px,
+          rgba(140, 96, 54, .05) 13px,
+          transparent 15px,
+          transparent 31px
+        ),
+        linear-gradient(125deg, #6d4b2d 0%, #5a3c23 28%, #4b311c 58%, #3a2414 86%, #2c1b0f 100%);
       font-family: Georgia, "Times New Roman", serif;
       overflow-x: hidden;
     }
     body::before {
       content: "";
-      position: fixed; inset: 0; pointer-events: none; opacity: .14;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
       mix-blend-mode: soft-light;
     }
+
     .scene {
-      width: min(100% - 32px, 920px);
+      width: min(100% - 28px, 860px);
       margin: 0 auto;
       min-height: 100svh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 58px 0 44px;
+      padding: 46px 0 42px;
       position: relative;
+      z-index: 1;
     }
+
     .eyebrow {
-      color: #c9ad7b;
+      color: #e4cfab;
       text-transform: uppercase;
       letter-spacing: .28em;
       font: 10px/1.6 Arial, sans-serif;
-      margin: 0 0 18px;
+      margin: 0 0 14px;
       text-align: center;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, .5);
     }
     h1 {
       font-weight: 400;
-      font-size: clamp(2rem, 6vw, 3.7rem);
+      font-size: clamp(1.9rem, 5.5vw, 3.2rem);
       letter-spacing: .015em;
-      line-height: 1.1;
+      line-height: 1.12;
       text-align: center;
       margin: 0;
-      color: #f0e3c9;
-      text-shadow: 0 2px 24px rgba(0,0,0,.45);
+      color: #f7eedc;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, .52);
     }
     .intro {
-      max-width: 430px;
-      color: #c9b99f;
+      max-width: 440px;
+      color: #dfd0b6;
       text-align: center;
       font-size: 15px;
-      line-height: 1.8;
-      margin: 18px 0 34px;
+      line-height: 1.75;
+      margin: 14px 0 28px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
     }
-    .scroll-stage {
-      width: min(100%, 660px);
+
+    .gate-card {
+      width: min(100%, 440px);
       position: relative;
-      perspective: 1200px;
-      filter: drop-shadow(0 28px 25px rgba(0,0,0,.38));
+      padding: 36px 30px 32px;
+      color: var(--ink);
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 14% 12%, rgba(255, 250, 236, .68), transparent 40%),
+        radial-gradient(ellipse at 86% 84%, rgba(122, 86, 44, .24), transparent 42%),
+        radial-gradient(ellipse at 50% 50%, transparent 56%, rgba(92, 62, 30, .20) 100%),
+        linear-gradient(155deg, #ede3cc 0%, #e1d2b3 52%, #d2be96 100%);
+      box-shadow:
+        0 26px 46px rgba(14, 7, 2, .56),
+        0 6px 14px rgba(14, 7, 2, .35),
+        inset 0 0 28px rgba(96, 62, 26, .28),
+        inset 0 0 3px rgba(255, 250, 236, .75);
+      border: 1px solid rgba(98, 66, 32, .35);
+      border-radius: 2px;
+    }
+    .gate-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.4'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+    .gate-card > * { position: relative; z-index: 1; }
+    .wax-seal {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+      border-radius: 52% 48% 51% 49% / 48% 53% 47% 52%;
+      background:
+        radial-gradient(circle at 32% 30%, #ab3d2e, var(--wax) 55%, var(--wax-dark) 100%);
+      box-shadow:
+        0 6px 14px rgba(32, 12, 6, .42),
+        inset 0 2px 5px rgba(255, 198, 178, .35),
+        inset 0 -3px 6px rgba(38, 8, 4, .55);
+      display: grid;
+      place-items: center;
+      color: #ebd0b0;
+      font-size: 20px;
+      user-select: none;
+    }
+    .gate-title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 400;
+      font-style: italic;
+      color: #2c1e12;
+    }
+    .gate-copy {
+      margin: 0 0 22px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(45, 30, 17, .82);
+    }
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .gate-input {
+      width: 100%;
+      padding: 12px 14px;
+      font: 15px Georgia, "Times New Roman", serif;
+      color: #2b1d12;
+      background: rgba(255, 251, 240, .72);
+      border: 1px solid rgba(92, 60, 28, .45);
+      border-radius: 2px;
+      text-align: center;
+      letter-spacing: .06em;
+      outline: none;
+      transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .gate-input:focus {
+      border-color: #6b3d1e;
+      background: rgba(255, 252, 244, .92);
+      box-shadow: 0 0 0 3px rgba(122, 74, 34, .18);
+    }
+    .gate-btn {
+      appearance: none;
+      border: 1px solid rgba(72, 20, 14, .7);
+      border-radius: 2px;
+      padding: 13px 22px;
+      color: #f6ead6;
+      background: linear-gradient(180deg, #872e23, #661e16);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(32, 12, 6, .28);
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .gate-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .gate-btn:focus-visible { outline: 2px solid #7a261d; outline-offset: 3px; }
+    .gate-error {
+      min-height: 18px;
+      margin: 10px 0 0;
+      font-size: 13px;
+      font-style: italic;
+      color: #7d1e15;
+    }
+    .hidden { display: none !important; }
+
+    .scroll-stage {
+      width: min(100%, 700px);
+      position: relative;
+      filter: drop-shadow(0 26px 30px rgba(15, 8, 3, .55));
     }
     .scroll {
       position: relative;
       width: 100%;
-      padding: 0 18px;
-      transform-style: preserve-3d;
     }
     .roller {
-      height: 27px;
-      width: 100%;
+      height: 22px;
+      width: calc(100% + 16px);
+      margin-left: -8px;
       position: relative;
       z-index: 3;
       border-radius: 50% / 48%;
       background:
-        linear-gradient(90deg, #76502b, #d4b477 12%, #a77a42 24%, #e0c48b 50%, #9b703d 78%, #d1b078 91%, #684626),
-        repeating-linear-gradient(0deg, rgba(65,37,14,.18) 0 1px, transparent 1px 4px);
-      box-shadow: inset 0 4px 5px rgba(255,241,190,.35), inset 0 -5px 7px rgba(46,26,9,.55), 0 3px 7px rgba(0,0,0,.45);
+        linear-gradient(90deg, #3c2413, #7a5432 14%, #5a3a20 30%, #8e6742 52%, #59391f 76%, #7d5734 90%, #341e0f),
+        repeating-linear-gradient(0deg, rgba(25, 13, 5, .22) 0 1px, transparent 1px 4px);
+      box-shadow:
+        inset 0 3px 4px rgba(255, 232, 194, .28),
+        inset 0 -4px 6px rgba(22, 10, 3, .65),
+        0 4px 9px rgba(0, 0, 0, .48);
     }
-    .roller.bottom { margin-top: -1px; }
+    .roller.bottom { margin-top: -2px; }
+
     .paper-window {
       overflow: hidden;
       max-height: 0;
-      opacity: .3;
+      opacity: .25;
       transform-origin: top center;
-      transition: max-height 1.8s cubic-bezier(.2,.75,.2,1), opacity 1.1s ease;
+      transition: max-height 1.8s cubic-bezier(.2, .75, .2, 1), opacity 1.1s ease;
       position: relative;
       z-index: 1;
     }
     .scroll.open .paper-window {
       opacity: 1;
     }
+
     .paper {
       position: relative;
-      padding: clamp(28px, 5vw, 48px) clamp(22px, 6vw, 56px);
+      padding: clamp(26px, 5vw, 48px) clamp(20px, 5.5vw, 48px);
       color: var(--ink);
-      background:
-        radial-gradient(ellipse at 13% 8%, rgba(255,241,177,.58), transparent 28%),
-        radial-gradient(ellipse at 88% 72%, rgba(91,48,15,.23), transparent 34%),
-        radial-gradient(ellipse at 45% 45%, transparent 48%, rgba(96,54,17,.12) 100%),
-        repeating-linear-gradient(2deg, rgba(92,54,22,.065) 0 1px, transparent 1px 5px),
-        repeating-linear-gradient(91deg, rgba(255,239,181,.09) 0 1px, transparent 1px 8px),
-        linear-gradient(105deg, #c99c50, #e4c77d 18%, #d9b56b 54%, #c69a4e 100%);
-      box-shadow: inset 0 0 34px rgba(83,43,13,.34), inset 0 0 5px rgba(255,239,183,.52);
-      /* Code-generated torn/deckled silhouette that scales cleanly to any number of pages. */
+      background-color: #dfd2b5;
+      background-image:
+        radial-gradient(ellipse 32% 14% at 10% 5%, rgba(112, 72, 32, .30), transparent 68%),
+        radial-gradient(ellipse 24% 12% at 88% 7%, rgba(126, 82, 36, .24), transparent 66%),
+        radial-gradient(ellipse 30% 16% at 86% 92%, rgba(118, 76, 32, .32), transparent 68%),
+        radial-gradient(ellipse 26% 14% at 14% 94%, rgba(108, 68, 28, .26), transparent 66%),
+        radial-gradient(circle at 76% 18%, rgba(138, 92, 42, .16), transparent 11%),
+        radial-gradient(circle at 18% 62%, rgba(125, 82, 36, .12), transparent 14%),
+        radial-gradient(circle at 82% 72%, rgba(132, 88, 40, .15), transparent 12%),
+        radial-gradient(ellipse 65% 45% at 32% 24%, rgba(255, 250, 234, .56), transparent 65%),
+        linear-gradient(180deg, transparent 32.6%, rgba(88, 58, 26, .11) 33%, rgba(255, 250, 236, .22) 33.3%, transparent 33.8%),
+        linear-gradient(180deg, transparent 65.6%, rgba(88, 58, 26, .10) 66%, rgba(255, 250, 236, .20) 66.3%, transparent 66.8%),
+        linear-gradient(90deg, transparent 49.5%, rgba(88, 58, 26, .07) 50%, rgba(255, 250, 236, .16) 50.3%, transparent 50.8%),
+        linear-gradient(112deg, #d7c59f 0%, #ebe1c8 22%, #e4d7b8 54%, #d6c39c 86%, #cbb488 100%);
+      box-shadow:
+        inset 0 0 42px rgba(92, 56, 20, .38),
+        inset 0 0 12px rgba(68, 38, 12, .34),
+        inset 0 0 2px rgba(48, 24, 6, .45);
       clip-path: polygon(
-        1.2% 0px, 5% 5px, 9% 1px, 13% 6px, 18% 1px, 22% 5px, 27% 1px, 31% 4px, 36% 1px, 41% 6px, 46% 1px, 51% 4px, 56% 1px, 61% 5px, 66% 1px, 71% 5px, 76% 1px, 81% 4px, 86% 1px, 91% 5px, 96% 1px, 99% 5px,
-        100% 4%, 98.9% 7%, 100% 10%, 99.1% 13%, 100% 16%, 98.8% 19%, 99.7% 22%, 98.9% 26%, 100% 29%, 99% 33%, 100% 37%, 98.8% 41%, 99.8% 45%, 98.9% 49%, 100% 53%, 98.7% 57%, 99.8% 61%, 98.9% 65%, 100% 69%, 98.8% 73%, 99.8% 77%, 98.9% 81%, 100% 85%, 98.8% 89%, 99.8% 93%, 98.7% 97%, 100% 100%,
-        95% calc(100% - 5px), 91% 100%, 86% calc(100% - 4px), 81% 100%, 76% calc(100% - 5px), 71% 100%, 66% calc(100% - 4px), 61% 100%, 56% calc(100% - 5px), 51% 100%, 46% calc(100% - 4px), 41% 100%, 36% calc(100% - 5px), 31% 100%, 26% calc(100% - 4px), 21% 100%, 16% calc(100% - 5px), 11% 100%, 6% calc(100% - 4px), 1% 100%,
-        0 96%, 1.1% 92%, 0 88%, 1% 84%, 0 80%, 1.1% 76%, 0 72%, 1% 68%, 0 64%, 1.1% 60%, 0 56%, 1% 52%, 0 48%, 1.1% 44%, 0 40%, 1% 36%, 0 32%, 1.1% 28%, 0 24%, 1% 20%, 0 16%, 1.1% 12%, 0 8%, 1% 4%
+        0.4% 2px, 6% 0px, 14% 3px, 22% 1px, 31% 3px, 40% 0px, 49% 2px, 58% 0px, 68% 3px, 78% 1px, 88% 2px, 96% 0px, 99.6% 3px,
+        100% 6%, 99.4% 13%, 100% 21%, 99.5% 29%, 100% 38%, 99.3% 47%, 100% 56%, 99.5% 65%, 100% 74%, 99.4% 83%, 100% 91%, 99.6% 98%, 99.4% 100%,
+        92% calc(100% - 2px), 83% 100%, 73% calc(100% - 3px), 63% 100%, 53% calc(100% - 2px), 43% 100%, 33% calc(100% - 3px), 23% 100%, 13% calc(100% - 2px), 4% 100%, 0.4% calc(100% - 2px),
+        0% 93%, 0.6% 85%, 0% 77%, 0.5% 68%, 0% 59%, 0.7% 50%, 0% 41%, 0.5% 32%, 0% 23%, 0.6% 14%, 0% 7%
       );
     }
-    .paper::before, .paper::after {
+    .paper::before {
       content: "";
       position: absolute;
-      pointer-events: none;
-      inset: 10px 13px;
-      border-top: 1px solid rgba(102,65,29,.11);
-      border-bottom: 1px solid rgba(102,65,29,.1);
-      opacity: .55;
-    }
-    .paper::after {
       inset: 0;
-      background:
-        radial-gradient(ellipse at 0 0, rgba(77,45,19,.18), transparent 17%),
-        radial-gradient(ellipse at 100% 100%, rgba(77,45,19,.13), transparent 20%);
+      pointer-events: none;
+      opacity: .28;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.45'/%3E%3C/svg%3E");
       mix-blend-mode: multiply;
     }
+    .paper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 0 0, rgba(72, 42, 14, .26), transparent 20%),
+        radial-gradient(ellipse at 100% 0, rgba(72, 42, 14, .22), transparent 20%),
+        radial-gradient(ellipse at 0 100%, rgba(72, 42, 14, .24), transparent 20%),
+        radial-gradient(ellipse at 100% 100%, rgba(72, 42, 14, .28), transparent 22%);
+      mix-blend-mode: multiply;
+    }
+
     .letter-inner { position: relative; z-index: 2; }
-    .letter-date {
-      text-align: right;
-      font-style: italic;
-      color: rgba(57,39,24,.75);
-      font-size: 14px;
-      margin-bottom: 28px;
-    }
-    .letter-heading {
-      text-align: center;
-      font-size: clamp(1.45rem, 4vw, 2rem);
-      font-weight: 400;
-      font-style: italic;
-      margin: 0 0 24px;
-    }
     .letter-placeholder {
       max-width: 480px;
-      margin: 40px auto;
+      margin: 48px auto;
       text-align: center;
       font-style: italic;
       line-height: 1.9;
-      color: rgba(57,39,24,.8);
+      color: rgba(48, 32, 18, .78);
       font-size: 16px;
-    }
-    .letter-placeholder small {
-      display: block;
-      font: 10px/1.7 Arial, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: .12em;
-      margin-top: 20px;
-      opacity: .7;
     }
     .letter-pages {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 22px;
     }
     .handwriting-page {
       display: block;
@@ -189,86 +322,75 @@
       object-fit: contain;
       object-position: center top;
       mix-blend-mode: multiply;
-      filter: sepia(.08) contrast(1.08);
+      filter: sepia(.12) contrast(1.1);
       position: relative;
       z-index: 2;
-    }
-    .paper-flourish {
-      position: absolute;
-      width: clamp(92px, 22%, 150px);
-      height: auto;
-      color: rgba(79, 47, 20, .78);
-      z-index: 3;
-      pointer-events: none;
-    }
-    .paper-flourish.top { right: 3%; top: 14px; }
-    .paper-flourish.bottom { left: 3%; bottom: 14px; transform: rotate(180deg); }
-    .closing {
-      text-align: center;
-      margin: 32px auto 0;
-      font-style: italic;
-      font-size: 17px;
-      color: rgba(57,39,24,.85);
     }
     .signature-image {
       display: none;
       max-width: min(230px, 70%);
       max-height: 100px;
       object-fit: contain;
-      margin: 12px auto 0;
+      margin: 18px auto 0;
       mix-blend-mode: multiply;
     }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin-top: 30px;
+      margin-top: 26px;
     }
-    button {
+    .action-btn {
       appearance: none;
-      border: 1px solid rgba(204,173,122,.6);
+      border: 1px solid rgba(232, 206, 162, .55);
       border-radius: 2px;
-      padding: 13px 23px;
-      color: #ead9b8;
-      background: rgba(91,64,38,.36);
-      font: 12px Arial, sans-serif;
-      letter-spacing: .16em;
+      padding: 13px 24px;
+      color: #f4e6cb;
+      background: rgba(44, 26, 14, .62);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .17em;
       text-transform: uppercase;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 7, 2, .35);
       transition: background .25s ease, border-color .25s ease, transform .25s ease;
     }
-    button:hover { background: rgba(145,104,57,.35); border-color: #d4b47d; transform: translateY(-1px); }
-    button:focus-visible { outline: 2px solid #e2c58f; outline-offset: 4px; }
-    button.secondary { background: transparent; border-color: rgba(204,173,122,.3); color: #c8b99f; }
+    .action-btn:hover { background: rgba(74, 44, 24, .75); border-color: #ebd2a4; transform: translateY(-1px); }
+    .action-btn:focus-visible { outline: 2px solid #ebd2a4; outline-offset: 4px; }
+    .action-btn.secondary { background: rgba(34, 20, 10, .42); border-color: rgba(232, 206, 162, .34); color: #decaa6; }
+
     .hint {
       min-height: 20px;
-      margin: 17px 0 0;
+      margin: 15px 0 0;
       text-align: center;
-      color: #a99678;
+      color: #d9c5a2;
       font-size: 12px;
       letter-spacing: .04em;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, .5);
     }
     .footer {
       margin-top: auto;
-      padding-top: 52px;
-      color: rgba(201,173,123,.55);
+      padding-top: 44px;
+      color: rgba(232, 212, 178, .62);
       font: 9px Arial, sans-serif;
       text-transform: uppercase;
       letter-spacing: .2em;
       text-align: center;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, .5);
     }
+
     .scroll.open + .controls .open-button { display: none; }
     .close-button { display: none; }
     .scroll.open + .controls .close-button { display: inline-block; }
+
     @media (max-width: 560px) {
-      .scene { width: min(100% - 20px, 920px); padding-top: 42px; }
-      .scroll { padding: 0 7px; }
-      .paper { padding: 34px 20px; }
-      .intro { font-size: 14px; margin-bottom: 26px; }
-      .roller { height: 22px; }
-      .letter-date { margin-bottom: 22px; }
+      .scene { width: min(100% - 18px, 860px); padding-top: 34px; }
+      .gate-card { padding: 30px 22px 26px; }
+      .paper { padding: 24px 16px; }
+      .roller { height: 19px; width: calc(100% + 10px); margin-left: -5px; }
+      .intro { font-size: 14px; margin-bottom: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -277,47 +399,46 @@
 </head>
 <body>
   <main class="scene">
-    <p class="eyebrow">A message, carried across distance</p>
+    <p class="eyebrow">A private correspondence</p>
     <h1>A letter awaits you.</h1>
     <p class="intro">Some words deserve more than a passing moment.<br>Take your time, and open what has been written for you.</p>
 
-    <section class="scroll-stage" aria-label="An ancient manuscript scroll">
+    <section class="gate-card" id="gateCard" aria-label="Passphrase required">
+      <div class="wax-seal" aria-hidden="true">&#10022;</div>
+      <h2 class="gate-title">This letter is sealed</h2>
+      <p class="gate-copy">Enter the passphrase to break the seal and read the letter.</p>
+      <form class="gate-form" id="gateForm" autocomplete="off">
+        <input
+          class="gate-input"
+          id="passInput"
+          type="password"
+          placeholder="Enter passphrase"
+          aria-label="Passphrase"
+          required
+          autofocus
+        >
+        <button class="gate-btn" type="submit">Break the seal</button>
+      </form>
+      <p class="gate-error" id="gateError" aria-live="polite"></p>
+    </section>
+
+    <section class="scroll-stage hidden" id="scrollStage" aria-label="A vintage handwritten letter">
       <div class="scroll" id="scroll">
         <div class="roller" aria-hidden="true"></div>
         <div class="paper-window" id="paperWindow">
           <article class="paper">
-            <svg class="paper-flourish top" viewBox="0 0 180 220" fill="none" aria-hidden="true">
-              <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 208C45 176 65 143 83 111S125 53 166 12"/><path d="M63 145C26 145 22 116 47 104C64 112 70 126 63 145Z"/><path d="M89 103C55 90 57 61 84 52C100 65 102 83 89 103Z"/><path d="M117 65C101 38 119 18 141 25C146 43 137 57 117 65Z"/><path d="M101 126C126 124 139 105 126 89C106 95 97 110 101 126Z"/><path d="M132 47C151 51 165 42 164 27C148 29 136 34 132 47Z"/><path d="M43 172C18 170 6 151 18 137C37 145 44 157 43 172Z"/><path d="M78 122C93 116 101 104 99 91"/><path d="M151 28C168 25 176 13 172 4C158 8 151 16 151 28Z"/>
-              </g>
-            </svg>
-            <svg class="paper-flourish bottom" viewBox="0 0 180 220" fill="none" aria-hidden="true">
-              <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 208C45 176 65 143 83 111S125 53 166 12"/><path d="M63 145C26 145 22 116 47 104C64 112 70 126 63 145Z"/><path d="M89 103C55 90 57 61 84 52C100 65 102 83 89 103Z"/><path d="M117 65C101 38 119 18 141 25C146 43 137 57 117 65Z"/><path d="M101 126C126 124 139 105 126 89C106 95 97 110 101 126Z"/><path d="M132 47C151 51 165 42 164 27C148 29 136 34 132 47Z"/><path d="M43 172C18 170 6 151 18 137C37 145 44 157 43 172Z"/><path d="M78 122C93 116 101 104 99 91"/>
-              </g>
-            </svg>
             <div class="letter-inner">
-              <div class="letter-date" id="letterDate">Written with care</div>
-              <h2 class="letter-heading" id="letterHeading">To someone dear</h2>
-
-              <p class="letter-placeholder" id="placeholder">
-                Your handwritten letter will appear here.
-                <small>Add your transparent handwriting scan as handwriting.png (and page2.png, page3.png, ...).</small>
-              </p>
+              <p class="letter-placeholder" id="placeholder">Loading your handwritten letter…</p>
               <div class="letter-pages" id="letterPages"></div>
-
-              <div class="closing" id="closing">
-                With warmth,
-                <img class="signature-image" id="signature" src="signature.png" alt="Handwritten signature">
-              </div>
+              <img class="signature-image" id="signature" src="signature.png" alt="Handwritten signature">
             </div>
           </article>
         </div>
         <div class="roller bottom" aria-hidden="true"></div>
       </div>
       <div class="controls">
-        <button class="open-button" id="openButton" type="button">Unroll the letter</button>
-        <button class="close-button secondary" id="closeButton" type="button">Roll it away</button>
+        <button class="action-btn open-button" id="openButton" type="button">Unroll the letter</button>
+        <button class="action-btn close-button secondary" id="closeButton" type="button">Roll it away</button>
       </div>
       <p class="hint" id="hint" aria-live="polite">When you're ready, gently open the scroll.</p>
     </section>
@@ -326,6 +447,13 @@
   </main>
 
   <script>
+    const EXPECTED_HASH = '018c84e23a385df8793a9cf24834c93c27b024a196d8c335a1bb4df69ccf55db';
+    const gateCard = document.getElementById('gateCard');
+    const gateForm = document.getElementById('gateForm');
+    const passInput = document.getElementById('passInput');
+    const gateError = document.getElementById('gateError');
+    const scrollStage = document.getElementById('scrollStage');
+
     const scrollEl = document.getElementById('scroll');
     const paperWindow = document.getElementById('paperWindow');
     const openButton = document.getElementById('openButton');
@@ -335,9 +463,6 @@
     const placeholder = document.getElementById('placeholder');
     const signature = document.getElementById('signature');
 
-    // Page 1 uses your current uploaded letter; any additional pages uploaded as
-    // page2.png, page3.png, page4.png, ... are detected and appended automatically
-    // with zero empty space for missing pages.
     const PAGE_SOURCES = [
       'Code_Generated_Image%20(2).png',
       'Code_Generated_Image%20(3).png',
@@ -350,6 +475,16 @@
       'page9.png',
       'page10.png'
     ];
+
+    let pagesLoaded = false;
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
 
     function syncOpenHeight() {
       if (scrollEl.classList.contains('open') && paperWindow.style.maxHeight !== 'none') {
@@ -382,7 +517,35 @@
       probe.src = src;
     }
 
-    loadPagesSequentially(0);
+    function unlockLetter() {
+      gateCard.classList.add('hidden');
+      scrollStage.classList.remove('hidden');
+      if (!pagesLoaded) {
+        pagesLoaded = true;
+        loadPagesSequentially(0);
+      }
+    }
+
+    gateForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const normalized = passInput.value.trim().toLowerCase();
+      gateError.textContent = '';
+
+      let matched = false;
+      if (window.crypto && window.crypto.subtle) {
+        const digest = await sha256Hex(normalized);
+        matched = (digest === EXPECTED_HASH);
+      } else {
+        matched = (btoa(normalized) === 'bG9pc2ZvZXJpYmFyaQ==');
+      }
+
+      if (matched) {
+        unlockLetter();
+      } else {
+        gateError.textContent = 'That passphrase does not match. Please try again.';
+        passInput.select();
+      }
+    });
 
     openButton.addEventListener('click', () => {
       scrollEl.classList.add('open');
