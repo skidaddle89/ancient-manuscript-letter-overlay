@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1e1510">
-  <meta name="description" content="A private handwritten letter, preserved on heavily aged folded parchment.">
+  <meta name="description" content="A private handwritten letter, folded and tied with twine and a rose.">
   <title>A Letter Awaits</title>
   <style>
     :root {
@@ -12,6 +12,8 @@
       --cream: #f4ebd8;
       --wax: #7a241b;
       --wax-dark: #4a130d;
+      --twine: #bfa173;
+      --twine-dark: #7d6139;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -25,40 +27,30 @@
       position: relative;
     }
 
-    /* ---------- Old Room Interior Backdrop (Fixed Full-Viewport SVG + Lighting) ---------- */
+    /* ---------- Real Fallingwater Living Room Interior Backdrop ---------- */
     .room-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse 60% 55% at 22% 28%, rgba(236, 178, 96, .22), transparent 65%),
-        radial-gradient(ellipse 50% 45% at 80% 72%, rgba(214, 134, 58, .16), transparent 62%),
-        linear-gradient(180deg, #251b14 0%, #1c130d 62%, #140d08 100%);
+      background-color: #1c140e;
     }
-    .room-svg {
+    .room-photo {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: .92;
-      filter: blur(.6px);
+      inset: -12px;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      filter: brightness(.56) contrast(1.06) sepia(.22) saturate(.9) blur(1.4px);
+      transform: scale(1.03);
     }
     .room-vignette {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 75% 75% at 50% 45%, transparent 38%, rgba(10, 6, 3, .62) 100%),
-        linear-gradient(180deg, rgba(12, 7, 4, .32) 0%, transparent 22%, transparent 78%, rgba(10, 6, 3, .52) 100%);
-    }
-    .room-grain {
-      position: absolute;
-      inset: 0;
-      opacity: .14;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
-      mix-blend-mode: soft-light;
+        radial-gradient(ellipse 72% 72% at 50% 44%, rgba(28, 18, 10, .14) 0%, rgba(12, 7, 3, .64) 100%),
+        linear-gradient(180deg, rgba(14, 9, 5, .42) 0%, rgba(14, 9, 5, .12) 25%, rgba(14, 9, 5, .18) 76%, rgba(10, 6, 3, .62) 100%);
     }
 
     .scene {
@@ -69,19 +61,19 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 46px 0 42px;
+      padding: 46px 0 38px;
       position: relative;
       z-index: 1;
     }
 
     .eyebrow {
-      color: #e4cfab;
+      color: #eedbc0;
       text-transform: uppercase;
       letter-spacing: .28em;
       font: 10px/1.6 Arial, sans-serif;
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       text-align: center;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, .75);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .85);
     }
     h1 {
       font-weight: 400;
@@ -90,17 +82,17 @@
       line-height: 1.12;
       text-align: center;
       margin: 0;
-      color: #f7eedc;
-      text-shadow: 0 3px 20px rgba(0, 0, 0, .78);
+      color: #fbf3e4;
+      text-shadow: 0 3px 22px rgba(0, 0, 0, .88);
     }
     .intro {
       max-width: 440px;
-      color: #e2d3b9;
+      color: #ede0c8;
       text-align: center;
       font-size: 15px;
       line-height: 1.75;
       margin: 14px 0 28px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, .72);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, .85);
     }
 
     /* ---------- Vintage Wax-Seal Passphrase Gate ---------- */
@@ -117,8 +109,8 @@
         linear-gradient(180deg, transparent 49.4%, rgba(72, 42, 14, .18) 50%, rgba(255, 246, 224, .22) 50.6%, transparent 51.4%),
         linear-gradient(155deg, #ead9b4 0%, #dcc393 52%, #c7a670 100%);
       box-shadow:
-        0 28px 52px rgba(8, 4, 1, .72),
-        0 8px 18px rgba(8, 4, 1, .45),
+        0 28px 54px rgba(8, 4, 1, .76),
+        0 8px 18px rgba(8, 4, 1, .48),
         inset 0 0 34px rgba(86, 50, 16, .42),
         inset 0 0 4px rgba(48, 24, 6, .45);
       border: 1px solid rgba(82, 48, 18, .48);
@@ -212,52 +204,187 @@
     }
     .hidden { display: none !important; }
 
-    /* ---------- Heavily Aged Folded Parchment Stack Stage ---------- */
-    .scroll-stage {
+    /* ---------- Folded Letter Packet Tied With Twine & Rose ---------- */
+    .letter-stage {
       width: min(100%, 730px);
       position: relative;
-      filter: drop-shadow(0 28px 34px rgba(8, 4, 1, .72));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-    .scroll {
-      position: relative;
-      width: 100%;
-    }
-    .roller {
-      height: 22px;
-      width: 100%;
-      position: relative;
-      z-index: 4;
-      border-radius: 50% / 48%;
-      background:
-        linear-gradient(90deg, #2d1a0d, #6b4628 14%, #4b2f18 30%, #835c38 52%, #4a2d17 76%, #6e4829 90%, #261409),
-        repeating-linear-gradient(0deg, rgba(20, 10, 4, .26) 0 1px, transparent 1px 4px);
-      box-shadow:
-        inset 0 3px 4px rgba(255, 232, 194, .26),
-        inset 0 -4px 6px rgba(18, 8, 2, .72),
-        0 5px 12px rgba(0, 0, 0, .58);
-    }
-    .roller.bottom { margin-top: -2px; }
 
+    .packet-wrapper {
+      width: min(100%, 440px);
+      position: relative;
+      margin: 6px auto 0;
+      cursor: pointer;
+      transition: opacity .55s ease, transform .65s cubic-bezier(.22, .8, .22, 1), max-height .65s ease, margin .65s ease;
+      max-height: 360px;
+      overflow: visible;
+    }
+    .letter-stage.open .packet-wrapper {
+      opacity: 0;
+      transform: scale(.94) translateY(-14px);
+      max-height: 0;
+      margin: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .folded-packet {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      background-color: #dec89c;
+      background-image:
+        radial-gradient(ellipse 34% 26% at 10% 12%, rgba(92, 52, 16, .42), transparent 68%),
+        radial-gradient(ellipse 30% 28% at 90% 14%, rgba(84, 44, 12, .44), transparent 66%),
+        radial-gradient(ellipse 34% 28% at 88% 88%, rgba(92, 50, 14, .46), transparent 68%),
+        radial-gradient(ellipse 30% 26% at 12% 88%, rgba(84, 46, 14, .40), transparent 66%),
+        linear-gradient(180deg, transparent 48.6%, rgba(56, 28, 8, .34) 49.8%, rgba(255, 248, 224, .34) 50.6%, transparent 52%),
+        linear-gradient(90deg, transparent 49.2%, rgba(56, 28, 8, .24) 49.9%, rgba(255, 248, 224, .26) 50.5%, transparent 51.6%),
+        linear-gradient(115deg, #ceb07b 0%, #ead8b1 28%, #dec798 62%, #c39e65 100%);
+      box-shadow:
+        0 26px 46px rgba(6, 3, 1, .76),
+        0 8px 16px rgba(6, 3, 1, .45),
+        inset 0 0 42px rgba(74, 40, 12, .50),
+        inset 0 0 4px rgba(34, 16, 4, .65);
+      border: 1px solid rgba(68, 38, 12, .58);
+      border-radius: 2px;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .packet-wrapper:hover .folded-packet {
+      transform: translateY(-2px);
+      box-shadow:
+        0 30px 54px rgba(6, 3, 1, .82),
+        0 10px 20px rgba(6, 3, 1, .5),
+        inset 0 0 42px rgba(74, 40, 12, .50),
+        inset 0 0 4px rgba(34, 16, 4, .65);
+    }
+    .folded-packet::before,
+    .folded-packet::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 2px;
+    }
+    .folded-packet::before {
+      z-index: -1;
+      background: linear-gradient(125deg, #b58d52, #d4b580 50%, #9b7038);
+      transform: rotate(-2.4deg) translate(-4px, 4px);
+      box-shadow: 0 12px 24px rgba(6, 3, 1, .55);
+      border: 1px solid rgba(62, 34, 10, .55);
+    }
+    .folded-packet::after {
+      z-index: 1;
+      opacity: .30;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='pf'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pf)' opacity='.48'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    /* Crossed Linen Twine Strings */
+    .twine-h, .twine-v {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+      transition: transform .62s cubic-bezier(.35, 0, .25, 1), opacity .55s ease;
+    }
+    .twine-h {
+      left: -3px;
+      right: -3px;
+      top: 50%;
+      height: 7px;
+      margin-top: -3.5px;
+      background:
+        repeating-linear-gradient(60deg, rgba(66, 44, 18, .48) 0 2px, transparent 2px 5px),
+        linear-gradient(180deg, #dbc193 0%, #b79563 52%, #76572f 100%);
+      box-shadow: 0 3px 5px rgba(24, 12, 4, .46);
+      border-radius: 2px;
+    }
+    .twine-v {
+      top: -3px;
+      bottom: -3px;
+      left: 50%;
+      width: 7px;
+      margin-left: -3.5px;
+      background:
+        repeating-linear-gradient(150deg, rgba(66, 44, 18, .48) 0 2px, transparent 2px 5px),
+        linear-gradient(90deg, #dbc193 0%, #b79563 52%, #76572f 100%);
+      box-shadow: 3px 0 5px rgba(24, 12, 4, .42);
+      border-radius: 2px;
+    }
+
+    .letter-stage.untying .twine-h,
+    .letter-stage.open .twine-h {
+      transform: translateY(34px) scaleX(1.12);
+      opacity: 0;
+    }
+    .letter-stage.untying .twine-v,
+    .letter-stage.open .twine-v {
+      transform: translateX(-34px) scaleY(1.12);
+      opacity: 0;
+    }
+
+    .knot-and-rose {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+    .bow-svg {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      filter: drop-shadow(0 5px 7px rgba(24, 12, 4, .48));
+      transition: transform .58s cubic-bezier(.35, 0, .25, 1), opacity .5s ease;
+    }
+    .rose-svg {
+      position: absolute;
+      width: 168px;
+      height: 168px;
+      transform: translate(12px, -4px) rotate(-18deg);
+      filter: drop-shadow(0 8px 10px rgba(20, 8, 4, .52));
+      transition: transform .68s cubic-bezier(.25, .8, .25, 1), opacity .58s ease;
+    }
+    .letter-stage.untying .bow-svg,
+    .letter-stage.open .bow-svg {
+      transform: scale(1.22) rotate(14deg);
+      opacity: 0;
+    }
+    .letter-stage.untying .rose-svg,
+    .letter-stage.open .rose-svg {
+      transform: translate(68px, -34px) rotate(16deg) scale(.92);
+      opacity: 0;
+    }
+
+    /* ---------- Unfolded Heavily Aged Parchment Stack ---------- */
     .paper-window {
+      width: 100%;
       overflow: hidden;
       max-height: 0;
-      opacity: .2;
+      opacity: 0;
+      transform: perspective(1400px) rotateX(-16deg) scaleY(.94);
       transform-origin: top center;
-      transition: max-height 1.8s cubic-bezier(.2, .75, .2, 1), opacity 1.1s ease;
+      transition:
+        max-height 1.75s cubic-bezier(.2, .78, .2, 1),
+        opacity 1.05s ease,
+        transform 1.25s cubic-bezier(.2, .78, .2, 1);
       position: relative;
-      z-index: 1;
+      z-index: 2;
+      filter: drop-shadow(0 28px 34px rgba(8, 4, 1, .76));
     }
-    .scroll.open .paper-window {
+    .letter-stage.open .paper-window {
       opacity: 1;
+      transform: perspective(1400px) rotateX(0deg) scaleY(1);
     }
 
-    /* Stack container gives breathing room so underlying antique sheets peek out cleanly */
     .paper-stack {
       position: relative;
       padding: 18px 20px;
     }
-
-    /* Underlying antique parchment pages peeking out at slight angles */
     .under-sheet {
       position: absolute;
       inset: 16px 18px;
@@ -285,7 +412,6 @@
       filter: brightness(.92) contrast(1.04);
     }
 
-    /* Main heavily aged, deeply creased folded letter sheet */
     .paper {
       position: relative;
       z-index: 2;
@@ -293,7 +419,6 @@
       color: var(--ink);
       background-color: #dec89c;
       background-image:
-        /* Deep aged water/tea stains, dark foxing spots, and scorched corner blotches */
         radial-gradient(ellipse 28% 12% at 8% 4%, rgba(92, 52, 16, .44), transparent 68%),
         radial-gradient(ellipse 26% 14% at 92% 5%, rgba(84, 44, 12, .48), transparent 65%),
         radial-gradient(ellipse 32% 14% at 90% 94%, rgba(94, 52, 16, .46), transparent 68%),
@@ -304,10 +429,8 @@
         radial-gradient(circle at 95% 52%, rgba(74, 40, 12, .38) 0%, rgba(74, 40, 12, .15) 2.2%, transparent 4.6%),
         radial-gradient(ellipse 22% 18% at 22% 28%, rgba(138, 92, 40, .20), transparent 65%),
         radial-gradient(ellipse 24% 20% at 78% 66%, rgba(128, 84, 34, .22), transparent 65%),
-        /* Brighter weathered paper highlights between folds */
         radial-gradient(ellipse 46% 34% at 28% 18%, rgba(255, 248, 224, .54), transparent 65%),
         radial-gradient(ellipse 44% 34% at 68% 44%, rgba(255, 246, 220, .40), transparent 66%),
-        /* Crisp, deep folded-letter crease grid (vertical + horizontal folds like an old pocketed letter) */
         linear-gradient(90deg,
           transparent 24.4%, rgba(62, 34, 10, .26) 24.8%, rgba(42, 20, 4, .42) 25%, rgba(255, 248, 224, .32) 25.3%, transparent 26.2%,
           transparent 49.3%, rgba(62, 34, 10, .32) 49.8%, rgba(38, 18, 4, .52) 50%, rgba(255, 248, 224, .36) 50.3%, transparent 51.3%,
@@ -318,14 +441,12 @@
           transparent 49.5%, rgba(62, 34, 10, .30) 49.9%, rgba(36, 16, 4, .50) 50%, rgba(255, 248, 224, .34) 50.2%, transparent 50.9%,
           transparent 74.6%, rgba(62, 34, 10, .22) 74.9%, rgba(42, 20, 4, .38) 75%, rgba(255, 248, 224, .28) 75.2%, transparent 75.8%
         ),
-        /* Rich antique parchment base gradient */
         linear-gradient(110deg, #cfb17c 0%, #ead9b2 18%, #e1ca9c 50%, #d2b480 82%, #c19c63 100%);
       box-shadow:
         0 14px 28px rgba(8, 4, 1, .52),
         inset 0 0 54px rgba(74, 40, 12, .52),
         inset 0 0 14px rgba(52, 26, 6, .46),
         inset 0 0 2px rgba(34, 16, 4, .65);
-      /* Subtle worn/rugged edges with tiny fold-seam nicks */
       clip-path: polygon(
         0.5% 2px, 12% 0px, 24.6% 2px, 25% 7px, 25.4% 1px, 38% 3px, 49.6% 1px, 50% 8px, 50.4% 2px, 64% 0px, 74.6% 2px, 75% 6px, 75.4% 1px, 88% 3px, 99.5% 1px,
         100% 10%, 99.4% 24.7%, 98.8% 25%, 99.5% 25.3%, 100% 38%, 99.4% 49.7%, 98.5% 50%, 99.4% 50.3%, 100% 64%, 99.5% 74.7%, 98.9% 75%, 99.5% 75.3%, 100% 89%, 99.4% 100%,
@@ -333,7 +454,6 @@
         0% 90%, 0.6% 75.3%, 1.2% 75%, 0.5% 74.7%, 0% 62%, 0.6% 50.3%, 1.4% 50%, 0.6% 49.7%, 0% 36%, 0.5% 25.3%, 1.1% 25%, 0.5% 24.7%, 0% 12%
       );
     }
-    /* Heavy organic antique paper fiber & mottled age grain */
     .paper::before {
       content: "";
       position: absolute;
@@ -343,7 +463,6 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.52'/%3E%3C/svg%3E");
       mix-blend-mode: multiply;
     }
-    /* Burnished darkened edges & subtle scorched border vignette */
     .paper::after {
       content: "";
       position: absolute;
@@ -399,57 +518,58 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 26px;
     }
     .action-btn {
       appearance: none;
-      border: 1px solid rgba(232, 206, 162, .58);
+      border: 1px solid rgba(238, 214, 174, .62);
       border-radius: 2px;
       padding: 13px 24px;
-      color: #f4e6cb;
-      background: rgba(34, 20, 10, .72);
+      color: #faf0dc;
+      background: rgba(28, 16, 8, .74);
       font: 11px Arial, sans-serif;
       letter-spacing: .17em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(8, 4, 1, .52);
+      box-shadow: 0 8px 18px rgba(8, 4, 1, .56);
       transition: background .25s ease, border-color .25s ease, transform .25s ease;
     }
-    .action-btn:hover { background: rgba(68, 40, 20, .85); border-color: #ebd2a4; transform: translateY(-1px); }
-    .action-btn:focus-visible { outline: 2px solid #ebd2a4; outline-offset: 4px; }
-    .action-btn.secondary { background: rgba(24, 14, 8, .58); border-color: rgba(232, 206, 162, .36); color: #decaa6; }
+    .action-btn:hover { background: rgba(62, 36, 18, .88); border-color: #f0d7aa; transform: translateY(-1px); }
+    .action-btn:focus-visible { outline: 2px solid #f0d7aa; outline-offset: 4px; }
+    .action-btn.secondary { background: rgba(22, 13, 7, .64); border-color: rgba(238, 214, 174, .4); color: #e4d1af; }
 
     .hint {
       min-height: 20px;
-      margin: 15px 0 0;
+      margin: 14px 0 0;
       text-align: center;
-      color: #decab0;
+      color: #e6d4b7;
       font-size: 12px;
       letter-spacing: .04em;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, .75);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, .85);
     }
     .footer {
       margin-top: auto;
-      padding-top: 44px;
-      color: rgba(232, 212, 178, .64);
-      font: 9px Arial, sans-serif;
+      padding-top: 40px;
+      color: rgba(236, 218, 188, .66);
+      font: 9px/1.8 Arial, sans-serif;
       text-transform: uppercase;
-      letter-spacing: .2em;
+      letter-spacing: .18em;
       text-align: center;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, .75);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, .85);
     }
 
-    .scroll.open + .controls .open-button { display: none; }
+    .letter-stage.open .open-button { display: none; }
     .close-button { display: none; }
-    .scroll.open + .controls .close-button { display: inline-block; }
+    .letter-stage.open .close-button { display: inline-block; }
 
     @media (max-width: 560px) {
-      .scene { width: min(100% - 14px, 880px); padding-top: 32px; }
+      .scene { width: min(100% - 14px, 880px); padding-top: 30px; }
       .gate-card { padding: 30px 22px 26px; }
       .paper-stack { padding: 12px 10px; }
       .under-sheet { inset: 10px 8px; }
       .paper { padding: 24px 16px; }
-      .roller { height: 19px; }
+      .bow-svg { width: 124px; height: 124px; }
+      .rose-svg { width: 138px; height: 138px; }
       .intro { font-size: 14px; margin-bottom: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -458,131 +578,9 @@
   </style>
 </head>
 <body>
-  <!-- Old Vintage Study / Room Interior Backdrop -->
   <div class="room-backdrop" aria-hidden="true">
-    <svg class="room-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#3a2b1f"/>
-          <stop offset="45%" stop-color="#281d15"/>
-          <stop offset="100%" stop-color="#17100b"/>
-        </linearGradient>
-        <radialGradient id="winGlow" cx="18%" cy="32%" r="48%">
-          <stop offset="0%" stop-color="#f2c47e" stop-opacity=".42"/>
-          <stop offset="45%" stop-color="#b97b3c" stop-opacity=".14"/>
-          <stop offset="100%" stop-color="#1c130c" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="candleGlow" cx="84%" cy="62%" r="28%">
-          <stop offset="0%" stop-color="#ffca72" stop-opacity=".44"/>
-          <stop offset="35%" stop-color="#c97428" stop-opacity=".16"/>
-          <stop offset="100%" stop-color="#1c130c" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="wainscotGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2c1d13"/>
-          <stop offset="100%" stop-color="#170f09"/>
-        </linearGradient>
-        <linearGradient id="floorDesk" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2a1b10"/>
-          <stop offset="100%" stop-color="#120b06"/>
-        </linearGradient>
-        <pattern id="wallpaperStripe" width="48" height="48" patternUnits="userSpaceOnUse">
-          <rect width="24" height="48" fill="rgba(255,220,170,.018)"/>
-          <line x1="24" y1="0" x2="24" y2="48" stroke="rgba(0,0,0,.16)" stroke-width="1"/>
-        </pattern>
-      </defs>
-
-      <!-- Aged Plaster / Striped Vintage Wallpaper Wall -->
-      <rect width="1440" height="900" fill="url(#wallGrad)"/>
-      <rect width="1440" height="620" fill="url(#wallpaperStripe)"/>
-
-      <!-- Crown Molding -->
-      <rect x="0" y="0" width="1440" height="36" fill="#20150e"/>
-      <line x1="0" y1="36" x2="1440" y2="36" stroke="#473222" stroke-width="2"/>
-      <line x1="0" y1="42" x2="1440" y2="42" stroke="#130b06" stroke-width="2"/>
-
-      <!-- Tall Old Paned Window on Left -->
-      <g opacity=".82">
-        <rect x="78" y="88" width="236" height="410" fill="#18100a" stroke="#3c281a" stroke-width="10"/>
-        <rect x="92" y="102" width="208" height="382" fill="#5e432a" opacity=".55"/>
-        <rect x="92" y="102" width="208" height="382" fill="url(#winGlow)"/>
-        <!-- Window Muntins -->
-        <line x1="196" y1="102" x2="196" y2="484" stroke="#22160e" stroke-width="8"/>
-        <line x1="92" y1="230" x2="300" y2="230" stroke="#22160e" stroke-width="8"/>
-        <line x1="92" y1="358" x2="300" y2="358" stroke="#22160e" stroke-width="8"/>
-        <!-- Heavy Draped Curtain Left -->
-        <path d="M56 76 Q116 210 98 370 Q90 460 112 530 L42 530 L42 76 Z" fill="#1b110c" opacity=".9"/>
-        <!-- Window Sill -->
-        <rect x="64" y="496" width="264" height="18" fill="#2d1d12" stroke="#493221" stroke-width="1.5"/>
-      </g>
-
-      <!-- Antique Framed Painting / Mirror on Back Wall -->
-      <g opacity=".7">
-        <rect x="590" y="132" width="260" height="310" fill="#1a120c" stroke="#4d3520" stroke-width="12"/>
-        <rect x="606" y="148" width="228" height="278" fill="#241a13" stroke="#755534" stroke-width="2"/>
-        <ellipse cx="720" cy="276" rx="74" ry="96" fill="#322317" opacity=".55"/>
-      </g>
-
-      <!-- Tall Antique Bookshelf on Right -->
-      <g opacity=".84">
-        <rect x="1090" y="96" width="276" height="520" fill="#160f0a" stroke="#342215" stroke-width="10"/>
-        <!-- Shelves -->
-        <rect x="1096" y="210" width="264" height="12" fill="#2e1e12"/>
-        <rect x="1096" y="330" width="264" height="12" fill="#2e1e12"/>
-        <rect x="1096" y="450" width="264" height="12" fill="#2e1e12"/>
-        <!-- Old Leather Books Silhouettes -->
-        <g fill="#3b2216" opacity=".88">
-          <rect x="1112" y="132" width="22" height="78"/>
-          <rect x="1138" y="142" width="18" height="68" fill="#4b321d"/>
-          <rect x="1160" y="126" width="26" height="84" fill="#2f251b"/>
-          <rect x="1192" y="148" width="20" height="62" fill="#54291c"/>
-          <rect x="1216" y="136" width="24" height="74" fill="#3a2a1a"/>
-          <rect x="1256" y="140" width="20" height="70" transform="rotate(-7 1256 210)" fill="#492c1b"/>
-          <rect x="1116" y="246" width="24" height="84" fill="#462b1b"/>
-          <rect x="1144" y="260" width="18" height="70" fill="#2f2419"/>
-          <rect x="1166" y="252" width="26" height="78" fill="#53331e"/>
-          <rect x="1198" y="264" width="22" height="66" fill="#392116"/>
-          <rect x="1236" y="254" width="22" height="76" fill="#442d1a"/>
-          <rect x="1272" y="268" width="54" height="18" fill="#4d311d"/>
-          <rect x="1276" y="288" width="48" height="18" fill="#342317"/>
-          <rect x="1270" y="308" width="58" height="22" fill="#562d1e"/>
-          <rect x="1114" y="368" width="20" height="82" fill="#352518"/>
-          <rect x="1138" y="376" width="26" height="74" fill="#4c2c1b"/>
-          <rect x="1168" y="362" width="22" height="88" fill="#3d2b1c"/>
-          <rect x="1196" y="382" width="20" height="68" fill="#2e2116"/>
-        </g>
-      </g>
-
-      <!-- Wood Wainscoting Along Lower Wall -->
-      <rect x="0" y="590" width="1440" height="180" fill="url(#wainscotGrad)"/>
-      <line x1="0" y1="590" x2="1440" y2="590" stroke="#4d3522" stroke-width="3"/>
-      <g fill="none" stroke="#3a2718" stroke-width="2" opacity=".7">
-        <rect x="44" y="616" width="220" height="120"/>
-        <rect x="304" y="616" width="220" height="120"/>
-        <rect x="564" y="616" width="312" height="120"/>
-        <rect x="916" y="616" width="220" height="120"/>
-        <rect x="1176" y="616" width="220" height="120"/>
-      </g>
-
-      <!-- Warm Wooden Floor / Desk Foreground Edge -->
-      <rect x="0" y="758" width="1440" height="142" fill="url(#floorDesk)"/>
-      <line x1="0" y1="758" x2="1440" y2="758" stroke="#452d1c" stroke-width="2"/>
-
-      <!-- Brass Candlestick & Soft Warm Flame Glow on Right -->
-      <g opacity=".86">
-        <rect x="1200" y="576" width="16" height="58" rx="3" fill="#d9c6a3"/>
-        <ellipse cx="1208" cy="566" rx="6" ry="12" fill="#ffcf75"/>
-        <ellipse cx="1208" cy="569" rx="3" ry="6" fill="#fff5d6"/>
-        <rect x="1192" y="634" width="32" height="8" rx="2" fill="#6b4e29"/>
-        <rect x="1202" y="642" width="12" height="36" fill="#553c1e"/>
-        <ellipse cx="1208" cy="680" rx="28" ry="8" fill="#684a26"/>
-      </g>
-
-      <!-- Atmospheric Window & Candle Light Washes -->
-      <rect width="1440" height="900" fill="url(#winGlow)"/>
-      <rect width="1440" height="900" fill="url(#candleGlow)"/>
-    </svg>
+    <div class="room-photo" id="roomPhoto"></div>
     <div class="room-vignette"></div>
-    <div class="room-grain"></div>
   </div>
 
   <main class="scene">
@@ -609,43 +607,98 @@
       <p class="gate-error" id="gateError" aria-live="polite"></p>
     </section>
 
-    <section class="scroll-stage hidden" id="scrollStage" aria-label="A vintage handwritten letter">
-      <div class="scroll" id="scroll">
-        <div class="roller" aria-hidden="true"></div>
-        <div class="paper-window" id="paperWindow">
-          <div class="paper-stack">
-            <div class="under-sheet sheet-back" aria-hidden="true"></div>
-            <div class="under-sheet sheet-mid" aria-hidden="true"></div>
-            <article class="paper">
-              <div class="letter-inner">
-                <p class="letter-placeholder" id="placeholder">Loading your handwritten letter…</p>
-                <div class="letter-pages" id="letterPages"></div>
-                <img class="signature-image" id="signature" src="signature.png" alt="Handwritten signature">
-              </div>
-            </article>
+    <section class="letter-stage hidden" id="letterStage" aria-label="A folded vintage handwritten letter">
+      <div class="packet-wrapper" id="packetWrapper" role="button" tabindex="0" aria-label="Untie the string and unfold the letter">
+        <div class="folded-packet">
+          <div class="twine-h" aria-hidden="true"></div>
+          <div class="twine-v" aria-hidden="true"></div>
+          <div class="knot-and-rose" aria-hidden="true">
+            <svg class="bow-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M78 78 C54 52, 26 56, 32 78 C38 96, 62 90, 78 80" stroke="#c8ab7c" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M78 78 C54 52, 26 56, 32 78 C38 96, 62 90, 78 80" stroke="#7d5d33" stroke-width="1.4" stroke-dasharray="3 4" stroke-linecap="round"/>
+              <path d="M82 78 C106 52, 134 58, 128 78 C122 96, 98 90, 82 80" stroke="#c8ab7c" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M82 78 C106 52, 134 58, 128 78 C122 96, 98 90, 82 80" stroke="#7d5d33" stroke-width="1.4" stroke-dasharray="3 4" stroke-linecap="round"/>
+              <path d="M78 82 C66 102, 54 118, 44 138" stroke="#bfa070" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M83 82 C95 104, 108 122, 116 142" stroke="#bfa070" stroke-width="4.5" stroke-linecap="round"/>
+              <ellipse cx="80" cy="80" rx="10" ry="8" fill="#b79665" stroke="#6e5028" stroke-width="2"/>
+            </svg>
+            <svg class="rose-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="petalOuter" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#a82c2c"/>
+                  <stop offset="65%" stop-color="#75171b"/>
+                  <stop offset="100%" stop-color="#450a0d"/>
+                </radialGradient>
+                <radialGradient id="petalInner" cx="42%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#cc3e3b"/>
+                  <stop offset="60%" stop-color="#8c1c20"/>
+                  <stop offset="100%" stop-color="#530d10"/>
+                </radialGradient>
+                <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#4a5f32"/>
+                  <stop offset="100%" stop-color="#243317"/>
+                </linearGradient>
+              </defs>
+              <path d="M96 86 C80 112, 62 138, 38 164" stroke="#364a22" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M72 122 C48 118, 36 104, 42 94 C56 96, 68 106, 72 122 Z" fill="url(#leafGrad)" stroke="#1e2b12" stroke-width="1.2"/>
+              <path d="M64 134 C86 138, 102 150, 96 160 C82 158, 70 148, 64 134 Z" fill="url(#leafGrad)" stroke="#1e2b12" stroke-width="1.2"/>
+              <path d="M84 102 C108 98, 124 108, 118 118 C104 118, 92 112, 84 102 Z" fill="url(#leafGrad)" stroke="#1e2b12" stroke-width="1.2"/>
+              <g transform="translate(106, 66)">
+                <ellipse cx="-14" cy="4" rx="18" ry="15" transform="rotate(-24 -14 4)" fill="url(#petalOuter)" stroke="#3d080b" stroke-width="1"/>
+                <ellipse cx="14" cy="6" rx="18" ry="15" transform="rotate(24 14 6)" fill="url(#petalOuter)" stroke="#3d080b" stroke-width="1"/>
+                <ellipse cx="0" cy="-14" rx="18" ry="14" fill="url(#petalOuter)" stroke="#3d080b" stroke-width="1"/>
+                <ellipse cx="0" cy="14" rx="19" ry="14" fill="url(#petalOuter)" stroke="#3d080b" stroke-width="1"/>
+                <ellipse cx="-8" cy="-4" rx="14" ry="12" transform="rotate(-18 -8 -4)" fill="url(#petalInner)" stroke="#4c0b0e" stroke-width="1"/>
+                <ellipse cx="9" cy="-2" rx="14" ry="12" transform="rotate(18 9 -2)" fill="url(#petalInner)" stroke="#4c0b0e" stroke-width="1"/>
+                <ellipse cx="0" cy="7" rx="14" ry="11" fill="url(#petalInner)" stroke="#4c0b0e" stroke-width="1"/>
+                <circle cx="0" cy="0" r="9.5" fill="#7c161a" stroke="#45090b" stroke-width="1"/>
+                <path d="M-4 -2 C-2 -6, 5 -5, 5 0 C5 5, -2 6, -5 2 C-7 -2, -2 -7, 3 -6" stroke="#d9564e" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              </g>
+            </svg>
           </div>
         </div>
-        <div class="roller bottom" aria-hidden="true"></div>
       </div>
+
+      <div class="paper-window" id="paperWindow">
+        <div class="paper-stack">
+          <div class="under-sheet sheet-back" aria-hidden="true"></div>
+          <div class="under-sheet sheet-mid" aria-hidden="true"></div>
+          <article class="paper">
+            <div class="letter-inner">
+              <p class="letter-placeholder" id="placeholder">Loading your handwritten letter…</p>
+              <div class="letter-pages" id="letterPages"></div>
+              <img class="signature-image" id="signature" src="signature.png" alt="Handwritten signature">
+            </div>
+          </article>
+        </div>
+      </div>
+
       <div class="controls">
-        <button class="action-btn open-button" id="openButton" type="button">Unroll the letter</button>
-        <button class="action-btn close-button secondary" id="closeButton" type="button">Roll it away</button>
+        <button class="action-btn open-button" id="openButton" type="button">Untie &amp; unfold the letter</button>
+        <button class="action-btn close-button secondary" id="closeButton" type="button">Refold &amp; tie the letter</button>
       </div>
-      <p class="hint" id="hint" aria-live="polite">When you're ready, gently open the scroll.</p>
+      <p class="hint" id="hint" aria-live="polite">Tap the tied letter or button to untie the string.</p>
     </section>
 
-    <footer class="footer">A private correspondence · Made with care</footer>
+    <footer class="footer">
+      A private correspondence · Made with care<br>
+      Room photo: Fallingwater living room (Jeffrey Neal, Wikimedia Commons, CC BY-SA 3.0)
+    </footer>
   </main>
 
   <script>
+    const roomPhoto = document.getElementById('roomPhoto');
+    const bgUrl = ['https:', '', 'commons.wikimedia.org', 'wiki', 'Special:FilePath', 'Fallingwater_sitting_area.jpg?width=1920'].join('/');
+    roomPhoto.style.backgroundImage = `url("${bgUrl}")`;
+
     const EXPECTED_HASH = '018c84e23a385df8793a9cf24834c93c27b024a196d8c335a1bb4df69ccf55db';
     const gateCard = document.getElementById('gateCard');
     const gateForm = document.getElementById('gateForm');
     const passInput = document.getElementById('passInput');
     const gateError = document.getElementById('gateError');
-    const scrollStage = document.getElementById('scrollStage');
 
-    const scrollEl = document.getElementById('scroll');
+    const letterStage = document.getElementById('letterStage');
+    const packetWrapper = document.getElementById('packetWrapper');
     const paperWindow = document.getElementById('paperWindow');
     const openButton = document.getElementById('openButton');
     const closeButton = document.getElementById('closeButton');
@@ -668,6 +721,7 @@
     ];
 
     let pagesLoaded = false;
+    let isAnimating = false;
 
     async function sha256Hex(text) {
       const data = new TextEncoder().encode(text);
@@ -678,7 +732,7 @@
     }
 
     function syncOpenHeight() {
-      if (scrollEl.classList.contains('open') && paperWindow.style.maxHeight !== 'none') {
+      if (letterStage.classList.contains('open') && paperWindow.style.maxHeight !== 'none') {
         paperWindow.style.maxHeight = paperWindow.scrollHeight + 'px';
       }
     }
@@ -710,7 +764,7 @@
 
     function unlockLetter() {
       gateCard.classList.add('hidden');
-      scrollStage.classList.remove('hidden');
+      letterStage.classList.remove('hidden');
       if (!pagesLoaded) {
         pagesLoaded = true;
         loadPagesSequentially(0);
@@ -738,32 +792,58 @@
       }
     });
 
-    openButton.addEventListener('click', () => {
-      scrollEl.classList.add('open');
-      paperWindow.style.maxHeight = paperWindow.scrollHeight + 'px';
-      hint.textContent = 'A letter, written especially for you.';
-      openButton.setAttribute('aria-expanded', 'true');
+    function untieAndUnfold() {
+      if (isAnimating || letterStage.classList.contains('open')) return;
+      isAnimating = true;
+      hint.textContent = 'Untying the string…';
+      letterStage.classList.add('untying');
+
       setTimeout(() => {
-        if (scrollEl.classList.contains('open')) {
-          paperWindow.style.maxHeight = 'none';
-        }
-      }, 1900);
-    });
+        letterStage.classList.add('open');
+        paperWindow.style.maxHeight = paperWindow.scrollHeight + 'px';
+        hint.textContent = 'A letter, written especially for you.';
+        openButton.setAttribute('aria-expanded', 'true');
+        isAnimating = false;
+        setTimeout(() => {
+          if (letterStage.classList.contains('open')) {
+            paperWindow.style.maxHeight = 'none';
+          }
+        }, 1850);
+      }, 520);
+    }
 
-    paperWindow.addEventListener('transitionend', (e) => {
-      if (e.propertyName === 'max-height' && scrollEl.classList.contains('open')) {
-        paperWindow.style.maxHeight = 'none';
-      }
-    });
-
-    closeButton.addEventListener('click', () => {
+    function refoldAndTie() {
+      if (isAnimating || !letterStage.classList.contains('open')) return;
+      isAnimating = true;
       paperWindow.style.maxHeight = paperWindow.scrollHeight + 'px';
       void paperWindow.offsetHeight;
-      scrollEl.classList.remove('open');
+      letterStage.classList.remove('open');
       paperWindow.style.maxHeight = '0px';
-      hint.textContent = 'The letter is gently rolled away.';
+      hint.textContent = 'Folding and tying the letter away…';
       openButton.setAttribute('aria-expanded', 'false');
-      document.querySelector('.scroll-stage').scrollIntoView({behavior: 'smooth', block: 'center'});
+      letterStage.scrollIntoView({behavior: 'smooth', block: 'center'});
+
+      setTimeout(() => {
+        letterStage.classList.remove('untying');
+        hint.textContent = 'The letter is neatly folded and tied again.';
+        isAnimating = false;
+      }, 650);
+    }
+
+    openButton.addEventListener('click', untieAndUnfold);
+    packetWrapper.addEventListener('click', untieAndUnfold);
+    packetWrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        untieAndUnfold();
+      }
+    });
+    closeButton.addEventListener('click', refoldAndTie);
+
+    paperWindow.addEventListener('transitionend', (e) => {
+      if (e.propertyName === 'max-height' && letterStage.classList.contains('open')) {
+        paperWindow.style.maxHeight = 'none';
+      }
     });
 
     function showSignatureIfReady() {
